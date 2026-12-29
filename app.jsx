@@ -5,12 +5,6 @@
 
 const { useState, useEffect, useRef } = React;
 
-const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "mode": "day",
-  "wordGap": 0.35,
-  "accentColor": "#c4714a"
-} /*EDITMODE-END*/;
-
 /* ---------- TERMINAL LANDING (full screen) ---------- */
 function Landing({ onEnter, exiting }) {
   const script = [
@@ -185,7 +179,7 @@ function Welcome() {
             to SWE internships and full-time roles.
           </p>
           <ProfileLinks />
-          <p className="intro-facts">B.S. Computer Science, B.A. Psychological Science. ICS Honors, GPA 3.95.</p>
+          <p className="intro-facts">B.S. Computer Science, B.A. Psychological Science. ICS Honors, GPA 3.95. Graduating June 2027.</p>
         </div>
       </div>
     </section>);
@@ -201,7 +195,7 @@ function IsoRoom() {
 
 
 /* ---------- TOP NAV ---------- */
-function TopNav({ onLamp, mode }) {
+function TopNav() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -223,22 +217,6 @@ function TopNav({ onLamp, mode }) {
 
 }
 
-/* ---------- LAMP CORD (day/night) ---------- */
-function LampCord({ mode, onPull }) {
-  const [pulling, setPulling] = useState(false);
-  const handle = () => {
-    setPulling(true);
-    onPull();
-    setTimeout(() => setPulling(false), 500);
-  };
-  return (
-    <div className="lamp-toggle" title={mode === "day" ? "turn off the light" : "turn on the light"}>
-      <div className={"lamp-cord" + (pulling ? " pulled" : "")} onClick={handle}></div>
-      <div className="lamp-knob" onClick={handle}></div>
-    </div>);
-
-}
-
 /* ---------- PROJECTS ---------- */
 const PROJECTS = [
   {
@@ -254,7 +232,6 @@ const PROJECTS = [
       "Split the backend into Docker microservices and ran them load-balanced on Kubernetes and AWS."
     ],
     href: null,
-    visual: "fabflix",
     image: "public/assets/shots/fabflix.webp",
     imageAlt: "Fabflix movie list: Comedy titles sorted by rating, with sort and page-size controls and add-to-cart buttons",
     imagePos: "left top"
@@ -272,7 +249,6 @@ const PROJECTS = [
     ],
     href: "https://github.com/kz930/Edugen",
     linkLabel: "view on GitHub ↗",
-    visual: "phoenix",
     image: "public/assets/shots/edugen-lesson.webp",
     imagePos: "left top",
     imageAlt: "An Edugen lesson slide teaching breadth-first search: animated graph on the left, step 4 of 7 with the queue state on the right"
@@ -288,8 +264,7 @@ const PROJECTS = [
       "Built the inverted index in parts and merged them on disk, so it never has to fit in memory.",
       "Ranked results with TF-IDF, plus extra weight for HTML tags and for terms that appear close together."
     ],
-    href: null,
-    visual: "search"
+    href: null
   }
 ];
 
@@ -336,7 +311,7 @@ const EXTRAS = [
   }
 ];
 
-/* real screenshot when we have one, otherwise the drawn illustration */
+/* click a screenshot to see it full size */
 function openLightbox(e, src, alt) {
   e.preventDefault();
   e.stopPropagation();
@@ -344,8 +319,7 @@ function openLightbox(e, src, alt) {
 }
 
 function CardVisual({ item }) {
-  if (item.image) {
-    return (
+  return (
       <button
         type="button"
         className={"card-shot-btn" + (item.imageFit === "phone" ? " phone" : "")}
@@ -359,315 +333,8 @@ function CardVisual({ item }) {
           style={item.imagePos ? { objectPosition: item.imagePos } : undefined} />
         <span className="card-shot-zoom" aria-hidden="true">⤢</span>
       </button>);
-  }
-  return <ProjectVisual kind={item.visual} badge={item.badge} />;
 }
 
-function ProjectVisual({ kind, badge }) {
-  switch (kind) {
-    case "search":
-      return (
-        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="vg-search" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#fcd6c1" />
-              <stop offset="1" stopColor="#dce0e9" />
-            </linearGradient>
-          </defs>
-          <rect width="200" height="160" rx="8" fill="url(#vg-search)" />
-          <rect x="20" y="34" width="120" height="22" rx="11" fill="#fff8ee" stroke="#a87850" strokeWidth="0.8" />
-          <line x1="30" y1="46" x2="100" y2="46" stroke="#a89090" strokeWidth="0.8" />
-          <circle cx="138" cy="45" r="6" fill="none" stroke="#6b4a52" strokeWidth="1.6" />
-          <line x1="142" y1="49" x2="148" y2="55" stroke="#6b4a52" strokeWidth="1.6" strokeLinecap="round" />
-          <rect x="20" y="74" width="160" height="6" rx="3" fill="#fff8ee" opacity="0.85" />
-          <rect x="20" y="86" width="120" height="4" rx="2" fill="#fff8ee" opacity="0.7" />
-          <rect x="20" y="100" width="160" height="6" rx="3" fill="#fff8ee" opacity="0.85" />
-          <rect x="20" y="112" width="100" height="4" rx="2" fill="#fff8ee" opacity="0.7" />
-          <rect x="20" y="126" width="140" height="6" rx="3" fill="#fff8ee" opacity="0.85" />
-          <circle cx="14" cy="77" r="2" fill="#e09878" />
-          <circle cx="14" cy="103" r="2" fill="#e09878" />
-          <circle cx="14" cy="129" r="2" fill="#e09878" />
-        </svg>);
-
-    case "fabflix":
-      return (
-        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="vg-fab" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#dce0e9" />
-              <stop offset="1" stopColor="#b1979e" />
-            </linearGradient>
-          </defs>
-          <rect width="200" height="160" rx="8" fill="url(#vg-fab)" />
-          <rect x="18" y="22" width="40" height="60" rx="3" fill="#fff8ee" />
-          <rect x="64" y="22" width="40" height="60" rx="3" fill="#fff8ee" opacity="0.85" />
-          <rect x="110" y="22" width="40" height="60" rx="3" fill="#fff8ee" opacity="0.7" />
-          <rect x="156" y="22" width="32" height="60" rx="3" fill="#fff8ee" opacity="0.55" />
-          <g fill="#6b4a52" opacity="0.4">
-            <rect x="22" y="28" width="3" height="3" />
-            <rect x="22" y="36" width="3" height="3" />
-            <rect x="22" y="44" width="3" height="3" />
-            <rect x="22" y="52" width="3" height="3" />
-            <rect x="22" y="60" width="3" height="3" />
-            <rect x="22" y="68" width="3" height="3" />
-          </g>
-          <rect x="22" y="98" width="120" height="14" rx="7" fill="#fff8ee" />
-          <rect x="148" y="98" width="36" height="14" rx="7" fill="#e09878" />
-          <rect x="22" y="122" width="80" height="5" rx="2.5" fill="#fff8ee" opacity="0.7" />
-          <rect x="22" y="132" width="120" height="5" rx="2.5" fill="#fff8ee" opacity="0.5" />
-        </svg>);
-
-    case "lifelink":
-      return (
-        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="vg-life" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#fcd6c1" />
-              <stop offset="1" stopColor="#ecb8a6" />
-            </linearGradient>
-          </defs>
-          <rect width="200" height="160" rx="8" fill="url(#vg-life)" />
-          <path d="M100 38 Q92 28 84 32 Q74 38 84 50 L100 64 L116 50 Q126 38 116 32 Q108 28 100 38 Z" fill="#c34248" />
-          <polyline
-            points="20,90 50,90 60,70 70,108 80,60 90,90 130,90 140,78 150,90 180,90"
-            fill="none" stroke="#c34248" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-          <g stroke="#fff8ee" strokeWidth="2" strokeLinecap="round">
-            <line x1="42" y1="124" x2="42" y2="138" />
-            <line x1="50" y1="118" x2="50" y2="144" />
-            <line x1="58" y1="122" x2="58" y2="140" />
-            <line x1="66" y1="116" x2="66" y2="146" />
-            <line x1="74" y1="120" x2="74" y2="142" />
-            <line x1="82" y1="124" x2="82" y2="138" />
-          </g>
-          <rect x="118" y="116" width="64" height="28" rx="14" fill="#fff8ee" />
-          <text x="150" y="135" textAnchor="middle" fontSize="13" fontFamily="serif" fontStyle="italic" fill="#6b4a52">SOS</text>
-        </svg>);
-
-    case "pipeline":
-      return (
-        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="vg-pipe" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#dce0e9" />
-              <stop offset="1" stopColor="#fcd6c1" />
-            </linearGradient>
-          </defs>
-          <rect width="200" height="160" rx="8" fill="url(#vg-pipe)" />
-          <g stroke="#6b4a52" strokeWidth="1.2" fill="none" opacity="0.6">
-            <path d="M52 50 L80 50" />
-            <path d="M52 50 Q66 50 66 80 L80 80" />
-            <path d="M112 50 Q126 50 126 65 L140 65" />
-            <path d="M112 80 Q126 80 126 65 L140 65" />
-          </g>
-          <rect x="20" y="40" width="32" height="20" rx="4" fill="#fff8ee" stroke="#a87850" strokeWidth="0.8" />
-          <rect x="80" y="40" width="32" height="20" rx="4" fill="#fff8ee" stroke="#a87850" strokeWidth="0.8" />
-          <rect x="80" y="70" width="32" height="20" rx="4" fill="#fff8ee" stroke="#a87850" strokeWidth="0.8" />
-          <rect x="140" y="55" width="40" height="20" rx="4" fill="#e09878" />
-          <rect x="20" y="108" width="160" height="34" rx="4" fill="#2f2a2c" opacity="0.85" />
-          <text x="30" y="122" fontSize="8" fontFamily="monospace" fill="#b8ce98">def op_148(df):</text>
-          <text x="30" y="134" fontSize="8" fontFamily="monospace" fill="#f5e0a8">  ✓ ci passed · 4× faster</text>
-        </svg>);
-
-    case "wellness":
-      return (
-        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="vg-well" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#dee9c5" />
-              <stop offset="1" stopColor="#ebe9e2" />
-            </linearGradient>
-          </defs>
-          <rect width="200" height="160" rx="8" fill="url(#vg-well)" />
-          <rect x="30" y="26" width="90" height="108" rx="3" fill="#fff8ee" />
-          <rect x="40" y="36" width="56" height="6" rx="1.5" fill="#6b4a52" />
-          <rect x="40" y="50" width="70" height="2" rx="1" fill="#a89090" />
-          <rect x="40" y="56" width="70" height="2" rx="1" fill="#a89090" />
-          <rect x="40" y="62" width="50" height="2" rx="1" fill="#a89090" />
-          <rect x="40" y="74" width="70" height="30" rx="2" fill="#dee9c5" />
-          <rect x="40" y="112" width="60" height="2" rx="1" fill="#a89090" />
-          <rect x="40" y="118" width="44" height="2" rx="1" fill="#a89090" />
-          <path d="M150 70 Q142 60 134 64 Q124 70 134 82 L150 96 L166 82 Q176 70 166 64 Q158 60 150 70 Z" fill="#e09878" />
-          <path d="M140 118 Q150 104 160 118" fill="none" stroke="#6b8a4a" strokeWidth="2" strokeLinecap="round" />
-          <line x1="150" y1="112" x2="150" y2="134" stroke="#6b8a4a" strokeWidth="2" strokeLinecap="round" />
-        </svg>);
-
-    case "carl":
-      return (
-        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="vg-carl" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#ced6d3" />
-              <stop offset="1" stopColor="#dce0e9" />
-            </linearGradient>
-          </defs>
-          <rect width="200" height="160" rx="8" fill="url(#vg-carl)" />
-          <line x1="20" y1="140" x2="180" y2="140" stroke="#a89090" strokeWidth="0.6" />
-          <line x1="20" y1="140" x2="20" y2="20" stroke="#a89090" strokeWidth="0.6" />
-          <path d="M20 140 Q60 130 100 100 Q140 80 180 60" fill="none" stroke="#e09878" strokeWidth="1.8" />
-          <g stroke="#6b4a52" strokeWidth="1" opacity="0.5">
-            <line x1="40" y1="50" x2="100" y2="80" />
-            <line x1="40" y1="110" x2="100" y2="80" />
-            <line x1="100" y1="80" x2="160" y2="50" />
-            <line x1="100" y1="80" x2="160" y2="110" />
-          </g>
-          <g fill="#6b4a52">
-            <circle cx="40" cy="50" r="6" />
-            <circle cx="40" cy="110" r="6" />
-            <circle cx="160" cy="50" r="6" />
-            <circle cx="160" cy="110" r="6" />
-          </g>
-          <circle cx="100" cy="80" r="11" fill="#fff8ee" stroke="#6b4a52" strokeWidth="1" />
-          <circle cx="100" cy="80" r="4" fill="#e09878" />
-        </svg>);
-
-    case "phoenix":
-      return (
-        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="vg-ph" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#ffead9" />
-              <stop offset="1" stopColor="#ffd9c6" />
-            </linearGradient>
-          </defs>
-          <rect width="200" height="160" rx="8" fill="url(#vg-ph)" />
-          <path d="M20 30 Q50 20 80 32 L110 28 L150 38 L180 30 L180 130 L150 128 L120 138 L80 132 L40 138 L20 130 Z" fill="#fff8ee" opacity="0.9" />
-          <path d="M30 60 Q80 70 140 50" fill="none" stroke="#a89090" strokeWidth="0.8" strokeDasharray="3 2" />
-          <path d="M40 100 Q90 90 160 110" fill="none" stroke="#a89090" strokeWidth="0.8" strokeDasharray="3 2" />
-          <path d="M80 50 Q86 40 92 50 Q90 60 86 64 Q82 60 80 50 Z" fill="#c34248" />
-          <circle cx="86" cy="58" r="2" fill="#f5e0a8" />
-          <path d="M138 88 L148 88 L143 76 Z" fill="#6b4a52" />
-          <rect x="138" y="86" width="10" height="6" fill="#6b4a52" />
-          <circle cx="170" cy="142" r="10" fill="#fff8ee" stroke="#6b4a52" strokeWidth="0.8" />
-          <line x1="170" y1="135" x2="170" y2="149" stroke="#c34248" strokeWidth="1.2" />
-        </svg>);
-
-    case "research":
-      return (
-        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="vg-research" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#ced6d3" />
-              <stop offset="1" stopColor="#dce0e9" />
-            </linearGradient>
-          </defs>
-          <rect width="200" height="160" rx="8" fill="url(#vg-research)" />
-          <line x1="20" y1="140" x2="180" y2="140" stroke="#a89090" strokeWidth="0.6" />
-          <line x1="20" y1="140" x2="20" y2="20" stroke="#a89090" strokeWidth="0.6" />
-          <path d="M20 140 Q60 130 100 100 Q140 80 180 60" fill="none" stroke="#e09878" strokeWidth="1.8" />
-          <g stroke="#6b4a52" strokeWidth="1" opacity="0.5">
-            <line x1="40" y1="50" x2="100" y2="80" />
-            <line x1="40" y1="110" x2="100" y2="80" />
-            <line x1="100" y1="80" x2="160" y2="50" />
-            <line x1="100" y1="80" x2="160" y2="110" />
-          </g>
-          <g fill="#6b4a52">
-            <circle cx="40" cy="50" r="6" />
-            <circle cx="40" cy="110" r="6" />
-            <circle cx="160" cy="50" r="6" />
-            <circle cx="160" cy="110" r="6" />
-          </g>
-          <circle cx="100" cy="80" r="11" fill="#fff8ee" stroke="#6b4a52" strokeWidth="1" />
-          <circle cx="100" cy="80" r="4" fill="#e09878" />
-        </svg>);
-
-    case "dashboard":
-      return (
-        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="vg-dash" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#ffead9" />
-              <stop offset="1" stopColor="#fcd6c1" />
-            </linearGradient>
-          </defs>
-          <rect width="200" height="160" rx="8" fill="url(#vg-dash)" />
-          <rect x="18" y="22" width="120" height="116" rx="4" fill="#fff8ee" />
-          <line x1="18" y1="38" x2="138" y2="38" stroke="#a89090" strokeWidth="0.5" />
-          <line x1="18" y1="56" x2="138" y2="56" stroke="#a89090" strokeWidth="0.5" />
-          <line x1="18" y1="74" x2="138" y2="74" stroke="#a89090" strokeWidth="0.5" />
-          <line x1="18" y1="92" x2="138" y2="92" stroke="#a89090" strokeWidth="0.5" />
-          <line x1="18" y1="110" x2="138" y2="110" stroke="#a89090" strokeWidth="0.5" />
-          <line x1="58" y1="22" x2="58" y2="138" stroke="#a89090" strokeWidth="0.5" />
-          <line x1="98" y1="22" x2="98" y2="138" stroke="#a89090" strokeWidth="0.5" />
-          <rect x="58" y="56" width="40" height="18" fill="#e09878" opacity="0.4" />
-          <path d="M148 80 L166 80 M163 76 L168 80 L163 84" stroke="#6b4a52" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="146" y="92" width="38" height="46" rx="3" fill="#fff8ee" />
-          <rect x="150" y="124" width="6" height="10" fill="#e09878" />
-          <rect x="158" y="118" width="6" height="16" fill="#e09878" />
-          <rect x="166" y="110" width="6" height="24" fill="#e09878" />
-          <rect x="174" y="104" width="6" height="30" fill="#e09878" />
-        </svg>);
-
-    case "teaching":
-      return (
-        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="vg-teach" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#ebe9e2" />
-              <stop offset="1" stopColor="#dce0e9" />
-            </linearGradient>
-          </defs>
-          <rect width="200" height="160" rx="8" fill="url(#vg-teach)" />
-          <rect x="18" y="22" width="164" height="88" rx="4" fill="#fff8ee" />
-          <rect x="18" y="22" width="164" height="14" rx="4" fill="#dce0e9" />
-          <rect x="18" y="32" width="164" height="4" fill="#dce0e9" />
-          <circle cx="26" cy="29" r="2" fill="#e09878" />
-          <circle cx="34" cy="29" r="2" fill="#f5e0a8" />
-          <circle cx="42" cy="29" r="2" fill="#b8ce98" />
-          <line x1="28" y1="48" x2="50" y2="48" stroke="#e09878" strokeWidth="1.5" />
-          <line x1="56" y1="48" x2="100" y2="48" stroke="#6b4a52" strokeWidth="1.5" />
-          <line x1="36" y1="60" x2="80" y2="60" stroke="#a89090" strokeWidth="1.5" />
-          <line x1="36" y1="70" x2="120" y2="70" stroke="#a89090" strokeWidth="1.5" />
-          <line x1="28" y1="82" x2="60" y2="82" stroke="#e09878" strokeWidth="1.5" />
-          <line x1="66" y1="82" x2="140" y2="82" stroke="#6b4a52" strokeWidth="1.5" />
-          <line x1="36" y1="94" x2="100" y2="94" stroke="#a89090" strokeWidth="1.5" />
-          <g fill="#6b4a52">
-            <circle cx="40" cy="130" r="5" />
-            <circle cx="60" cy="130" r="5" />
-            <circle cx="80" cy="130" r="5" />
-            <circle cx="100" cy="130" r="5" />
-            <circle cx="120" cy="130" r="5" />
-            <circle cx="140" cy="130" r="5" />
-            <circle cx="160" cy="130" r="5" />
-          </g>
-        </svg>);
-
-    case "publication":
-      return (
-        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="vg-pub" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#ced6d3" />
-              <stop offset="1" stopColor="#ebe9e2" />
-            </linearGradient>
-          </defs>
-          <rect width="200" height="160" rx="8" fill="url(#vg-pub)" />
-          <rect x="40" y="20" width="120" height="120" rx="3" fill="#fff8ee" />
-          <rect x="50" y="32" width="80" height="6" rx="1.5" fill="#6b4a52" />
-          <rect x="50" y="44" width="60" height="3" rx="1" fill="#a89090" />
-          <rect x="50" y="56" width="100" height="2" rx="1" fill="#a89090" />
-          <rect x="50" y="62" width="100" height="2" rx="1" fill="#a89090" />
-          <rect x="50" y="68" width="80" height="2" rx="1" fill="#a89090" />
-          <rect x="50" y="82" width="44" height="2" rx="1" fill="#a89090" />
-          <rect x="50" y="88" width="44" height="2" rx="1" fill="#a89090" />
-          <rect x="50" y="94" width="44" height="2" rx="1" fill="#a89090" />
-          <rect x="50" y="100" width="44" height="2" rx="1" fill="#a89090" />
-          <rect x="50" y="106" width="44" height="2" rx="1" fill="#a89090" />
-          <rect x="50" y="112" width="32" height="2" rx="1" fill="#a89090" />
-          <rect x="106" y="82" width="44" height="2" rx="1" fill="#a89090" />
-          <rect x="106" y="88" width="44" height="2" rx="1" fill="#a89090" />
-          <rect x="106" y="94" width="44" height="2" rx="1" fill="#a89090" />
-          <rect x="106" y="100" width="44" height="2" rx="1" fill="#a89090" />
-          <rect x="106" y="106" width="32" height="2" rx="1" fill="#a89090" />
-          <circle cx="148" cy="128" r={badge && badge.length > 3 ? 12 : 9} fill="#e09878" />
-          <text x="148" y="131" textAnchor="middle" fontSize="9" fontFamily="serif" fontStyle="italic" fill="#fff8ee">{badge || "Sci"}</text>
-        </svg>);
-
-    default:
-      return null;
-  }
-}
-
-// bullet list; on phones only the first two show until "show more" is tapped
 function Bullets({ items }) {
   const [open, setOpen] = useState(false);
   const extra = items.length - 2;
@@ -806,7 +473,6 @@ const EXPERIENCE = [
       { title: "Export a workflow as Python", href: "https://www.youtube.com/watch?v=Y4CjftuzfRQ", thumb: "public/assets/shots/video-export-python.webp" },
       { title: "View the results of several operators", href: "https://www.youtube.com/watch?v=IzYz9H6Go7o", thumb: "public/assets/shots/video-operator-results.webp" }
     ],
-    visual: "pipeline",
     image: "public/assets/shots/texera.webp",
     imageAlt: "Texera's Workflow as Python Script dialog showing generated pandas code, from my pull request",
     imagePos: "center center"
@@ -825,7 +491,6 @@ const EXPERIENCE = [
     ],
     href: "#publications",
     linkLabel: "see publications ↓",
-    visual: "research",
     image: "public/assets/shots/carl-learning.webp",
     imageAlt: "Training learning curves by state over 30 runs from my Q-learning simulation",
     imageFit: "contain"
@@ -878,9 +543,6 @@ function ExperienceCard({ e, featured }) {
               {e.linkLabel || "learn more ↗"}
             </a>
           }
-          {(e.extraLinks || []).map((l) =>
-            <a key={l.href} className="project-card-link" href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
-          )}
         </div>
       </div>
       {!compact &&
@@ -933,9 +595,9 @@ const PUBLICATIONS = [
   {
     num: "01",
     title: "Episodic-like memory in a simulation of cuttlefish behavior",
-    venue: "Scientific Reports · 2025",
+    venue: "Scientific Reports",
     year: "2025",
-    authors: "Kandimalla, S., Wong, Q. Y., Zheng, K. et al.",
+    authors: "Kandimalla, S., Wong, Q. Y., Zheng, K., Krichmar, J. L.",
     summary: "A Q-learning model of how cuttlefish use memories of past meals to decide where and when to look for food.",
     tags: ["Python", "Q-learning", "NumPy", "Cognitive Modeling"],
     highlights: [
@@ -944,16 +606,14 @@ const PUBLICATIONS = [
     ],
     href: "https://www.nature.com/articles/s41598-025-31950-x",
     linkLabel: "read on Nature ↗",
-    visual: "publication",
     image: "public/assets/shots/nature-paper.webp",
     imageAlt: "Scientific Reports article header: Episodic-like memory in a simulation of cuttlefish behavior, by Kandimalla, Wong, Zheng and Krichmar",
-    imageFit: "contain",
-    badge: "Sci"
+    imageFit: "contain"
   },
   {
     num: "02",
     title: "Delayed Gratification in a Robotic Model of Cuttlefish Behavior",
-    venue: "Lecture Notes in Artificial Intelligence · Springer Nature · 2026",
+    venue: "Lecture Notes in Artificial Intelligence · Springer Nature",
     year: "2026",
     authors: "Wong, Q. Y., Zheng, K. et al.",
     summary: "Cuttlefish will skip food now to get better food later. We modeled that choice in simulation and on a robot.",
@@ -962,8 +622,6 @@ const PUBLICATIONS = [
       "Modeled the waiting behavior by tuning rewards and punishments across conditions."
     ],
     href: null,
-    visual: "publication",
-    badge: "LNAI",
     image: "public/assets/shots/carl-delay.webp",
     imageAlt: "Plot of percent choosing the better option versus delay: experimental agent waits until about 60 seconds, control stays flat",
     imageFit: "contain"
@@ -1086,8 +744,12 @@ function Contact() {
 /* ---------- LIGHTBOX (click a screenshot to see it full size) ---------- */
 function Lightbox() {
   const [img, setImg] = useState(null);
+  const from = useRef(null);
   useEffect(() => {
-    const open = (e) => setImg(e.detail);
+    if (!img && from.current) { from.current.focus({ preventScroll: true }); from.current = null; }
+  }, [img]);
+  useEffect(() => {
+    const open = (e) => { from.current = document.activeElement; setImg(e.detail); };
     const key = (e) => { if (e.key === "Escape") setImg(null); };
     window.addEventListener("lightbox", open);
     window.addEventListener("keydown", key);
@@ -1114,13 +776,13 @@ function Vinyl() {
         onClick={() => setOpen((o) => !o)}
         role="button"
         tabIndex={0}
-        aria-label={open ? "Hide music player" : "Play lo-fi music"}
+        aria-label={open ? "Hide music player" : "Show music player: Ditto, NewJeans"}
         onKeyDown={(ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setOpen((o) => !o); } }}
         title={open ? "hide player" : "show player"}>
         <div className="disk"></div>
         <div className="vinyl-info">
-          <span className="now">{open ? "now showing" : "lo-fi"}</span>
-          <span>{open ? `${track.t}, ${track.a}` : "click to play"}</span>
+          <span className="now">music</span>
+          <span>{`${track.t}, ${track.a}`}</span>
         </div>
       </div>
       {open &&
@@ -1155,16 +817,6 @@ function App() {
     const id = window.location.hash.slice(1);
     if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
   }, [stage]);
-  const t = TWEAK_DEFAULTS;
-
-  useEffect(() => {
-    document.documentElement.style.setProperty("--word-gap", `${t.wordGap}em`);
-  }, [t.wordGap]);
-
-  useEffect(() => {
-    document.documentElement.style.setProperty("--terracotta", t.accentColor);
-  }, [t.accentColor]);
-
   const handleEnter = () => {
     setStage("exiting");
     setTimeout(() => setStage("world"), 700);
