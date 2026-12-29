@@ -1207,6 +1207,9 @@ function Contact() {
         <a className="contact-link" href="https://www.linkedin.com/in/kary-zheng-30451b244/" target="_blank" rel="noreferrer">
           <span className="dot" style={{ background: "#b1979e" }}></span> linkedin / kary-zheng
         </a>
+        <a className="contact-link" href="https://x.com/kary_builds" target="_blank" rel="noreferrer">
+          <span className="dot" style={{ background: "#8fb3cc" }}></span> dev journal / @kary_builds
+        </a>
         <a className="contact-link" href="resume.pdf" target="_blank" rel="noreferrer">
           <span className="dot" style={{ background: "#e09878" }}></span> view résumé ↗
         </a>
