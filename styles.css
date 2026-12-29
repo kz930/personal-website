@@ -1729,3 +1729,9 @@ a:focus-visible, button:focus-visible {
   .topnav .nav-links { justify-content: space-between; gap: 8px; -webkit-mask-image: none; mask-image: none; }
   .topnav .nav-links a { font-size: 14px; padding: 8px 0; }
 }
+
+/* a card without a picture uses its full width */
+.project-card.compact .project-card-summary, .project-card.compact .project-card-bullets { max-width: none; }
+.project-card.compact { grid-template-columns: minmax(0, 1fr) !important; }
+.project-card.compact .project-card-text, .project-card.compact .project-card-bullets li { max-width: none; }
+.fun-actions { gap: 4px 16px; }

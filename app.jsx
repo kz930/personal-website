@@ -314,7 +314,7 @@ const EXTRAS = [
     image: "public/assets/shots/rising-stars.webp", imageAlt: "Rising Stars battle screen with the Main Attack, Skills, Act and Items menu",
     bullets: []
   },
-  { num: "d", title: "PhoenixConnect", desc: "A hackathon web app that maps live wildfire data, shelters, and reports from people nearby.", year: "Jan 2025", tags: ["Flask", "MongoDB", "REST APIs"], links: [{ label: "view on GitHub ↗", href: "https://github.com/atomar1/phoenixconnect" }, { label: "see on Devpost ↗", href: "https://devpost.com/software/phoenixconnect" }],
+  { num: "d", title: "PhoenixConnect", desc: "A hackathon web app that maps live wildfire data, shelters, and reports from people nearby.", year: "Jan 2025", tags: ["Flask", "MongoDB", "REST APIs"], links: [{ label: "GitHub ↗", href: "https://github.com/atomar1/phoenixconnect" }, { label: "Devpost ↗", href: "https://devpost.com/software/phoenixconnect" }],
     bullets: [
       "Mapped wildfires and shelters using the NASA and Google Maps APIs.",
       "Wrote the Flask and MongoDB backend for user reports."
@@ -696,7 +696,7 @@ function ProjectCard({ p, featured }) {
         <h3>{p.title}</h3>
         <p className="project-card-summary">{p.summary}</p>
         <Bullets items={p.highlights} />
-        <p className="card-tags">{p.tags.join(" · ")}</p>
+        <p className="card-tags">{p.tags.join("\u00a0· ")}</p>
         {p.href &&
           <a className="project-card-link" href={p.href} target="_blank" rel="noreferrer">
             {p.linkLabel || "visit project ↗"}
@@ -750,7 +750,7 @@ function FunCard({ p, index }) {
       <p className="fun-date">{p.year}</p>
       <h3>{p.title}</h3>
       <p>{p.desc}</p>
-      <p className="fun-tags">{p.tags.join(" · ")}</p>
+      <p className="fun-tags">{p.tags.join("\u00a0· ")}</p>
       <div className="fun-actions">
         {links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>)}
         {hasDetails &&
@@ -796,7 +796,7 @@ const EXPERIENCE = [
     highlights: [
       "Wrote Python code generation for 148 workflow operators, so exported workflows run without the Scala/JVM engine.",
       "Built integration tests in GitHub CI that compare the generated Python against what Texera itself outputs.",
-      "Cut test time from 32.8s to 8.0s (about 4×) with worker pools, batching, and parallel runs, measured on the first 53 operators.",
+      "Cut test time from 32.8s to 8.0s (about 4 times faster) with worker pools, batching, and parallel runs, measured on the first 53 operators.",
       "Built the results viewer: hover to preview, pin windows to compare, and switch output ports by tab. Angular in front, Scala pagination behind.",
       "Wrote the user guides and recorded the tutorial videos for both."
     ],
@@ -871,7 +871,7 @@ function ExperienceCard({ e, featured }) {
         </div>
         <p className="project-card-summary">{e.summary}</p>
         <Bullets items={e.highlights} />
-        <p className="card-tags">{e.tags.join(" · ")}</p>
+        <p className="card-tags">{e.tags.join("\u00a0· ")}</p>
         <div className="card-links">
           {e.href &&
             <a className="project-card-link" href={e.href} {...(e.href.startsWith("#") ? {} : { target: "_blank", rel: "noreferrer" })}>
@@ -980,7 +980,7 @@ function PublicationCard({ p, featured }) {
         <div className="pub-venue">{p.venue}</div>
         <p className="project-card-summary">{p.summary}</p>
         <Bullets items={p.highlights} />
-        <p className="card-tags">{p.tags.join(" · ")}</p>
+        <p className="card-tags">{p.tags.join("\u00a0· ")}</p>
         {p.href &&
           <a className="project-card-link" href={p.href} target="_blank" rel="noreferrer">
             {p.linkLabel || "read paper ↗"}
