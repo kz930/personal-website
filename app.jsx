@@ -1,5 +1,5 @@
 /* ============================================================
-   Kary's World — full app
+   Kary's World: full app
    Terminal landing → animated welcome → portfolio sections
    ============================================================ */
 
@@ -7,6 +7,7 @@ const { useState, useEffect, useRef } = React;
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "mode": "day",
+  "wordGap": 0.35,
   "accentColor": "#c4714a"
 } /*EDITMODE-END*/;
 
@@ -14,7 +15,10 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 function Landing({ onEnter, exiting }) {
   const script = [
   { type: "cmd", prompt: "kary@world", path: "~", text: "whoami" },
-  { type: "out", text: "kary zheng — software engineer" },
+  { type: "out", text: "kary zheng, software engineer" },
+  { type: "blank" },
+  { type: "cmd", prompt: "kary@world", path: "~", text: "echo \"hello world\"" },
+  { type: "out", text: "hello world", accent: true },
   { type: "blank" },
   { type: "cmd", prompt: "kary@world", path: "~", text: "open ./world" }];
 
@@ -35,10 +39,10 @@ function Landing({ onEnter, exiting }) {
     };
   }, [doneTyping]);
 
-  // once typing finishes, walk in automatically
+  // once typing finishes, walk in automatically (the button still works instantly)
   useEffect(() => {
     if (!doneTyping) return;
-    const t = setTimeout(onEnter, 250);
+    const t = setTimeout(onEnter, 1400);
     return () => clearTimeout(t);
   }, [doneTyping]);
 
@@ -49,16 +53,16 @@ function Landing({ onEnter, exiting }) {
 
     // for non-typed lines (blank, output), pause briefly then advance
     if (line.type === "blank" || line.type === "out") {
-      const t = setTimeout(() => {setLineIdx(lineIdx + 1);setCharIdx(0);}, line.type === "out" ? 160 : 50);
+      const t = setTimeout(() => {setLineIdx(lineIdx + 1);setCharIdx(0);}, line.type === "out" ? 380 : 200);
       return () => clearTimeout(t);
     }
 
     if (charIdx < target.length) {
-      const delay = 14 + Math.random() * 16;
+      const delay = 38 + Math.random() * 50;
       const t = setTimeout(() => setCharIdx(charIdx + 1), delay);
       return () => clearTimeout(t);
     } else {
-      const t = setTimeout(() => {setLineIdx(lineIdx + 1);setCharIdx(0);}, 100);
+      const t = setTimeout(() => {setLineIdx(lineIdx + 1);setCharIdx(0);}, 420);
       return () => clearTimeout(t);
     }
   }, [lineIdx, charIdx]);
@@ -92,7 +96,7 @@ function Landing({ onEnter, exiting }) {
           <span className="dot"></span>
           <span className="dot"></span>
           <span className="dot"></span>
-          <span className="title">kary — zsh — 80×24</span>
+          <span className="title">kary: zsh</span>
         </div>
         <div className="term-body">
           {script.slice(0, lineIdx + 1).map((l, i) => renderLine(l, i, i === lineIdx && !doneTyping))}
@@ -107,17 +111,51 @@ function Landing({ onEnter, exiting }) {
           }
         </div>
       </div>
+
+      <div className={"landing-cta" + (doneTyping ? " show" : "")}>
+        <span className="hint">taking you in…</span>
+        <button className="btn" onClick={onEnter}>
+          Enter Kary's World <span style={{ opacity: 0.7 }}>↗</span>
+        </button>
+      </div>
     </div>);
 
 }
 
 /* ---------- WELCOME (animated splash) ---------- */
-function Welcome() {
-  const marquee = [
-  "software engineer", "open source @ apache texera", "uc irvine", "cs + psych",
-  "ai / ml research", "full-stack builder", "matcha enthusiast",
-  "k-pop on every walk"];
+// one set of profile buttons for the hero and the contact section;
+// contact leads with the email address, the hero with the résumé
+function ProfileLinks({ contact }) {
+  const email =
+    <a className={"hero-link" + (contact ? " primary" : "")} href="mailto:zhengj29@uci.edu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+      {contact ? "zhengj29@uci.edu" : "Email"}
+    </a>;
+  return (
+    <div className="hero-links">
+      {contact && email}
+      <a className={"hero-link" + (contact ? "" : " primary")} href="resume.pdf" target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
+        Résumé
+      </a>
+      <a className="hero-link" href="https://github.com/kz930" target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+      <a className="hero-link" href="https://www.linkedin.com/in/kary-zheng-30451b244/" target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        LinkedIn
+      </a>
+      <a className="hero-link" href="https://x.com/kary_builds" target="_blank" rel="noreferrer" aria-label="X, dev journal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg>
+        X
+      </a>
+      {!contact && email}
+    </div>);
 
+}
+
+function Welcome() {
   const [revealed, setRevealed] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setRevealed(true), 50);
@@ -125,50 +163,31 @@ function Welcome() {
   }, []);
   return (
     <section className="welcome" id="welcome">
-      <p className="hero-eyebrow">welcome to Kary's world <span aria-hidden="true">✦</span></p>
-      <h1>Kary Zheng</h1>
-      <p className="hero-tagline">Software engineer building apps, data tools, and research simulations.</p>
-      <p className="hero-id">
-        <span>Open source at Apache Texera</span><span className="sep"> · </span>
-        <span>CS + Psych at UC Irvine</span><span className="sep"> · </span>
-        <span>Open to SWE internships and full-time roles</span>
-      </p>
-
-      <div className="hero-links">
-        <a className="hero-link primary" href="resume.pdf" target="_blank" rel="noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
-          Résumé
-        </a>
-        <a className="hero-link" href="https://github.com/kz930" target="_blank" rel="noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-          GitHub
-        </a>
-        <a className="hero-link" href="https://www.linkedin.com/in/kary-zheng-30451b244/" target="_blank" rel="noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
-          LinkedIn
-        </a>
-        <a className="hero-link" href="mailto:zhengj29@uci.edu">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
-          Email
-        </a>
-      </div>
-
-      <div className={"welcome-marquee" + (revealed ? " in" : "")}>
-        <div className="marquee-track">
-          {[...marquee, ...marquee].map((w, i) =>
-          <span key={i}>
-              {w} <span className="star">✦</span>
-            </span>
-          )}
+      <div className="intro-grid">
+        <h1 className={revealed ? "in" : ""}>
+          <span className="word">Welcome</span>
+          <span className="word">to</span><br />
+          <span className="word">Kary's</span>
+          <span className="word accent">World!</span>
+        </h1>
+        <div className="intro-room">
+          <IsoRoom />
+          <p className="room-caption">a quiet corner of my own.</p>
+        </div>
+        <div className="intro-text" id="about">
+          <p>
+            I study computer science and psychology at UC Irvine. One is
+            about building things that work, the other is about how people
+            think, learn, and make decisions. I like projects that need both.
+          </p>
+          <p>
+            Right now I'm an open-source engineer at Apache Texera. I'm open
+            to SWE internships and full-time roles.
+          </p>
+          <ProfileLinks />
+          <p className="intro-facts">B.S. Computer Science, B.A. Psychological Science. ICS Honors, GPA 3.95.</p>
         </div>
       </div>
-
-      <button
-        type="button"
-        className={"scroll-cue" + (revealed ? " in" : "")}
-        onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}>
-        scroll to dive in
-      </button>
     </section>);
 
 }
@@ -176,7 +195,7 @@ function Welcome() {
 /* ---------- ISOMETRIC ROOM ---------- */
 function IsoRoom() {
   return (
-    <img src="public/assets/bedroom.webp" alt="isometric illustration of a small bedroom with desk, bed, plants, and a window" width="640" height="640" loading="lazy" />
+    <img src="public/assets/bedroom.webp" alt="isometric illustration of a small bedroom with desk, bed, plants, and a window" width="640" height="640" />
   );
 }
 
@@ -193,7 +212,6 @@ function TopNav({ onLamp, mode }) {
     <header className={"topnav" + (scrolled ? " scrolled" : "")}>
       <a href="#welcome" className="logo">Kary Zheng</a>
       <nav className="nav-links">
-        <a href="#about">about</a>
         <a href="#experience">experience</a>
         <a href="#projects">projects</a>
         <a href="#publications">publications</a>
@@ -222,58 +240,18 @@ function LampCord({ mode, onPull }) {
 
 }
 
-/* ---------- ABOUT ---------- */
-function About() {
-  return (
-    <section className="about container" id="about">
-      <div className="about-grid">
-        <div>
-          <h2>About<br /><em>Kary.</em></h2>
-          <div className="about-facts">
-            {["UC Irvine", "B.S. Computer Science", "B.A. Psychological Science", "ICS Honors", "GPA 3.95"].map((f) => (
-              <span key={f} className="about-tag">{f}</span>
-            ))}
-          </div>
-        </div>
-        <div className="about-body">
-          <p>
-            My work is shaped by both sides of my background: computer
-            science teaches me how to build reliable systems, while
-            psychology helps me understand how people think, learn, and make
-            decisions. I'm especially interested in technology that connects
-            strong engineering with human needs, and in making complex
-            ideas feel clear, useful, and approachable.
-          </p>
-          <p>
-            I enjoy building full-stack applications, AI-powered tools,
-            backend systems, and research simulations — with interests in
-            learning technology, healthcare technology, human-centered
-            product design, reinforcement learning, and intelligent systems.
-          </p>
-        </div>
-        <div className="room-card">
-          <div className="room"><IsoRoom /></div>
-          <div className="room-caption">a quiet corner of my own.</div>
-          <Vinyl />
-        </div>
-      </div>
-    </section>);
-
-}
-
 /* ---------- PROJECTS ---------- */
 const PROJECTS = [
   {
     num: "01",
     title: "Scalable Search Engine",
-    year: "Jan 2026 — Mar 2026",
-    category: "SYSTEMS / INFORMATION RETRIEVAL",
-    summary: "Disk-based search engine over 50K+ web pages with crawling, inverted indexing, TF-IDF ranking, and sub-300ms query response.",
+    year: "Jan – Mar 2026",
+    summary: "A search engine built from scratch: crawler, on-disk index, and ranking. It covers 50K+ web pages and answers queries in under 300ms.",
     tags: ["Python", "Information Retrieval", "Data Structures"],
     highlights: [
-      "Engineered a crawler with domain filtering, trap avoidance, and politeness controls to improve crawl quality.",
-      "Designed a disk-based inverted index with partial indexing and k-way merging, reducing memory usage at scale.",
-      "Developed TF-IDF ranking with HTML tag weighting and term proximity, improving relevance for ranked results."
+      "Wrote a crawler that stays on allowed domains, avoids traps, and limits how often it hits a site.",
+      "Built the inverted index in parts and merged them on disk, so it never has to fit in memory.",
+      "Ranked results with TF-IDF, plus extra weight for HTML tags and for terms that appear close together."
     ],
     href: null,
     visual: "search"
@@ -281,15 +259,14 @@ const PROJECTS = [
   {
     num: "02",
     title: "Fabflix",
-    year: "Jan 2026 — Mar 2026",
-    category: "FULL-STACK / CLOUD",
-    summary: "Full-stack movie platform with search, login, a shopping cart, and checkout.",
+    year: "Jan – Mar 2026",
+    summary: "A movie store website with search, login, a shopping cart, and checkout.",
     tags: ["Java", "MySQL", "REST APIs", "Docker", "Kubernetes", "AWS"],
     highlights: [
-      "Developed RESTful APIs using Java Servlets, Tomcat, and MySQL to support modular backend services.",
-      "Implemented secure login, session handling, and role-based employee access for customer and admin workflows.",
-      "Optimized MySQL queries and full-text search, reducing query response time by ~40%.",
-      "Deployed Dockerized microservices on Kubernetes and AWS, enabling load-balanced backend performance."
+      "Wrote the REST APIs with Java Servlets, Tomcat, and MySQL.",
+      "Added login, sessions, and separate access for customers and employees.",
+      "Cut query time by about 40% by tuning MySQL queries and full-text search.",
+      "Split the backend into Docker microservices and ran them load-balanced on Kubernetes and AWS."
     ],
     href: null,
     visual: "fabflix",
@@ -301,61 +278,61 @@ const PROJECTS = [
     num: "03",
     title: "Edugen",
     year: "2025",
-    category: "AI / EDTECH",
-    summary: "AI lesson generator that turns a learning objective into structured slides and narrated instructional videos, grounded in retrieved educational sources.",
+    summary: "Type in a learning objective and get lesson slides and a narrated video, based on real educational sources.",
     tags: ["Python", "LLMs", "RAG", "Full-Stack"],
     highlights: [
-      "Built a retrieval-augmented generation (RAG) pipeline to fetch and rank curriculum-aligned educational content.",
-      "Developed a content-structuring pipeline (hook → concept → examples → assessment → recap) for consistent instructional output.",
-      "Implemented automated multimedia generation with editable outputs and citation support."
+      "Built the retrieval (RAG) pipeline that finds and ranks source material matching the curriculum.",
+      "Gave every lesson the same shape: hook, concept, examples, assessment, recap.",
+      "Generated the slides and video automatically, with citations and output you can edit."
     ],
     href: "https://github.com/kz930/Edugen",
     linkLabel: "view on GitHub ↗",
     visual: "phoenix",
     image: "public/assets/shots/edugen-lesson.webp",
+    imagePos: "left top",
     imageAlt: "An Edugen lesson slide teaching breadth-first search: animated graph on the left, step 4 of 7 with the queue state on the right"
   }
 ];
 
 const EXTRAS = [
-  { num: "a", title: "Iron Women", desc: "A fitness and food coach for women that lives in iMessage. Text how much time you have and where you are, and get a workout that fits your body, equipment, and cycle.", year: "Dec 2026", tags: ["Node.js", "LLMs", "iMessage", "Webhooks"], href: "https://iron-women-production.up.railway.app", linkLabel: "try it live ↗",
+  { num: "a", title: "Iron Women", desc: "A fitness and food coach for women, in iMessage. Text \"20 min at home\" and it sends a workout that fits your body, equipment, and cycle.", year: "Dec 2026", tags: ["Node.js", "LLMs", "iMessage", "Webhooks"], href: "https://iron-women-production.up.railway.app", linkLabel: "try it live ↗",
     image: "public/assets/shots/iron-women.webp", imageAlt: "Iron Women home page: a phone showing an iMessage chat where the coach plans a 30-minute home workout that is easy on the knees",
     bullets: [
-      "Built a rules-first coach: tested rules decide workouts, logs, and reminders, while an open model interprets everyday wording.",
-      "Added food-photo logging and dinner ideas from what's in the fridge, with server-side checks on model output and built-in fallbacks.",
-      "Connected iMessage through Linq webhooks with signature checks and de-duplication, and hashed phone numbers for privacy."
+      "Tested rules decide the workouts, logs, and reminders. An open model only works out what people mean when they text casually.",
+      "It logs meals from a photo and suggests dinners from what's in the fridge. The server checks the model's answers and has a fallback if the model fails.",
+      "Connected to iMessage through Linq webhooks. Phone numbers are stored only as hashes."
     ]
   },
-  { num: "b", title: "LifeLink", desc: "AI-powered CPR emergency-response platform with voice coaching, SOS coordination, and live compression feedback.", year: "Apr 2026", tags: ["React", "TypeScript", "Web Serial"], href: "https://www.lifelinkfor.us/", linkLabel: "visit project ↗",
-    image: "public/assets/shots/lifelink.webp", imageFit: "phone", imageAlt: "LifeLink live CPR session: compression-depth meter, breathing prompt, voice coaching and responder map",
+  { num: "b", title: "LifeLink", desc: "A CPR app that talks you through it, tracks your compressions live, and calls for help.", year: "Apr 2026", tags: ["React", "TypeScript", "Web Serial"], href: "https://www.lifelinkfor.us/", linkLabel: "visit project ↗",
+    image: "public/assets/shots/lifelink.webp", imageFit: "phone", imageAlt: "LifeLink live CPR session: compression depth meter, breathing prompt, voice coaching and responder map",
     bullets: [
-      "Built an AI CPR voice agent with ElevenLabs, delivering real-time CPR instructions through a React/TypeScript frontend.",
-      "Integrated Arduino sensor feedback via Web Serial, enabling live compression feedback in an end-to-end demo.",
-      "Connected SOS activation, AED routing, volunteer alerts, and patient handoff into a coordinated emergency workflow."
+      "Built the voice coach with ElevenLabs and a React/TypeScript frontend.",
+      "Read compressions from an Arduino sensor over Web Serial and showed the feedback live.",
+      "Linked the SOS button to AED directions, volunteer alerts, and patient handoff."
     ]
   },
-  { num: "c", title: "Rising Stars!", desc: "UX/UI designer for the game's interface, from menus to the in-game HUD. A playable demo is up on itch.io.", year: "Jan — Jun 2025", tags: ["Game Design", "UX/UI"], href: "https://vvilder.itch.io/rising-stars-demo", linkLabel: "play the demo ↗",
+  { num: "c", title: "Rising Stars!", desc: "I designed the game's interface, from the menus to the in-game HUD. There's a playable demo on itch.io.", year: "Jan – Jun 2025", tags: ["Game Design", "UX/UI"], href: "https://vvilder.itch.io/rising-stars-demo", linkLabel: "play the demo ↗",
     image: "public/assets/shots/rising-stars.webp", imageAlt: "Rising Stars battle screen with the Main Attack, Skills, Act and Items menu",
     bullets: []
   },
-  { num: "d", title: "PhoenixConnect", desc: "Hackathon disaster-response web app mapping real-time wildfire data, shelters, and community reports.", year: "Jan 2025", tags: ["Flask", "MongoDB", "REST APIs"], links: [{ label: "view on GitHub ↗", href: "https://github.com/atomar1/phoenixconnect" }, { label: "see on Devpost ↗", href: "https://devpost.com/software/phoenixconnect" }],
+  { num: "d", title: "PhoenixConnect", desc: "A hackathon web app that maps live wildfire data, shelters, and reports from people nearby.", year: "Jan 2025", tags: ["Flask", "MongoDB", "REST APIs"], links: [{ label: "view on GitHub ↗", href: "https://github.com/atomar1/phoenixconnect" }, { label: "see on Devpost ↗", href: "https://devpost.com/software/phoenixconnect" }],
     bullets: [
-      "Built a disaster response app using NASA and Google Maps APIs to map real-time wildfire data and shelters.",
-      "Developed Flask and MongoDB backend services for user reports, improving access to emergency updates."
+      "Mapped wildfires and shelters using the NASA and Google Maps APIs.",
+      "Wrote the Flask and MongoDB backend for user reports."
     ]
   },
-  { num: "e", title: "Lingualize", desc: "LLM writing assistant that refines language while tracking changes in emotional tone.", year: "Sep 2024 — Sep 2025", tags: ["Python", "Streamlit", "LLMs", "Emotion Analysis"], href: "https://github.com/Jerry4232/Lingualize", linkLabel: "view on GitHub ↗",
+  { num: "e", title: "Lingualize", desc: "A writing assistant that edits your text and shows how the emotional tone changes.", year: "Sep 2024 – Sep 2025", tags: ["Python", "Streamlit", "LLMs", "Emotion Analysis"], href: "https://github.com/Jerry4232/Lingualize", linkLabel: "view on GitHub ↗",
     bullets: [
-      "Designed pipeline integrating APIs for emotion analysis and text generation.",
-      "Developed Streamlit interface for real-time user interaction.",
-      "Evaluated how LLM outputs affect emotional tone using automated analysis."
+      "Connected the emotion analysis and text generation APIs.",
+      "Built the Streamlit interface.",
+      "Measured how LLM edits shift the tone of a text."
     ]
   },
-  { num: "f", title: "Starlight Supermarket", desc: "A supermarket-management game where I led the overall design direction — gameplay, economy, and progression.", year: "Apr 2025", tags: ["Game Design", "Systems Design", "Economy Balancing"], href: null,
+  { num: "f", title: "Starlight Supermarket", desc: "A supermarket management game. I led the design of the gameplay, economy, and progression.", year: "Apr 2025", tags: ["Game Design", "Systems Design", "Economy Balancing"], href: null,
     bullets: [
-      "Led the overall game design direction, including core gameplay mechanics, economic systems, and player progression.",
-      "Owned macro-level planning (economy balance, content pacing, unlock systems) and micro-level design (product pricing, customer behavior, inventory mechanics).",
-      "Delivered detailed design documentation and blueprints to guide both artists and programmers throughout development."
+      "Planned the big picture: economy balance, pacing, and what unlocks when.",
+      "Worked out the details too: product prices, customer behavior, and inventory.",
+      "Wrote the design docs the artists and programmers worked from."
     ]
   }
 ];
@@ -691,7 +668,7 @@ function ProjectVisual({ kind, badge }) {
   }
 }
 
-// bullet list; long lists show the first two until "show more" is clicked
+// bullet list; on phones only the first two show until "show more" is tapped
 function Bullets({ items }) {
   const [open, setOpen] = useState(false);
   const extra = items.length - 2;
@@ -710,36 +687,27 @@ function Bullets({ items }) {
 
 }
 
-// compact card for everything that isn't a headline item; the full story opens on click
-function MiniCard({ item, title, when, sub, venue }) {
-  const [open, setOpen] = useState(false);
-  const id = "details-" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+function ProjectCard({ p, featured }) {
+  // no real screenshot -> text-only card, same rule as experience
+  const compact = !p.image;
   return (
-    <article className="mini-card">
-      <div className="mini-card-meta">
-        <span className="project-card-num">{item.num}</span>
-        <span className="project-card-year">{when}</span>
+    <article className={"project-card" + (featured ? " featured" : "") + (compact ? " compact" : "")}>
+      <div className="project-card-text">
+        <p className="project-card-year">{p.year}</p>
+        <h3>{p.title}</h3>
+        <p className="project-card-summary">{p.summary}</p>
+        <Bullets items={p.highlights} />
+        <p className="card-tags">{p.tags.join(", ")}</p>
+        {p.href &&
+          <a className="project-card-link" href={p.href} target="_blank" rel="noreferrer">
+            {p.linkLabel || "visit project ↗"}
+          </a>
+        }
       </div>
-      <h3>{title}</h3>
-      {sub && <div className="mini-card-sub">{sub}</div>}
-      {venue && <div className="pub-venue">{venue}</div>}
-      <p className="project-card-summary">{item.summary}</p>
-      <div className="project-card-tags">
-        {item.tags.map((t) => <span key={t}>{t}</span>)}
-      </div>
-      <div className="mini-card-actions">
-        <button type="button" className="mini-toggle" aria-expanded={open} aria-controls={id} aria-label={(open ? "Hide details: " : "Details: ") + title} onClick={() => setOpen(!open)}>
-          {open ? "hide details ↑" : "details ↓"}
-        </button>
-        {item.href &&
-          <a className="project-card-link" href={item.href} target="_blank" rel="noreferrer">{item.linkLabel || "visit project ↗"}</a>}
-      </div>
-      <div id={id} className="mini-card-detail" hidden={!open}>
-        {open && item.image && <CardVisual item={item} />}
-        <ul className="project-card-bullets open">
-          {item.highlights.map((h, i) => <li key={i}>{h}</li>)}
-        </ul>
-      </div>
+      {!compact &&
+      <div className="project-card-visual">
+        <CardVisual item={p} />
+      </div>}
     </article>);
 
 }
@@ -749,10 +717,9 @@ function Projects() {
     <section className="container" id="projects">
       <div className="section-head">
         <h2>Projects.</h2>
-        <span className="meta">engineering · product builds</span>
       </div>
-      <div className="mini-grid">
-        {PROJECTS.map((p) => <MiniCard key={p.num} item={p} title={p.title} when={p.year} />)}
+      <div className="project-list">
+        {PROJECTS.map((p, i) => <ProjectCard key={p.num} p={p} featured={i < 2} />)}
       </div>
     </section>);
 
@@ -768,81 +735,51 @@ const FUN_COLORS = [
   { from: "#d5e6e0", to: "#a9cbc0", ink: "#24493f" }   // sage
 ];
 
-function ExtraCard({ p, index }) {
+function FunCard({ p, index }) {
   const c = FUN_COLORS[index % FUN_COLORS.length];
-  const style = { "--fun-from": c.from, "--fun-to": c.to, "--fun-ink": c.ink };
   const [open, setOpen] = useState(false);
-  const hasBullets = Array.isArray(p.bullets) && p.bullets.length > 0;
-  const hasDetails = hasBullets || !!p.image;
-  // only the labels link out, so reading or opening details never leaves the page
+  const hasDetails = p.bullets.length > 0;
+  // only the buttons link out, so reading or opening details never leaves the page
   const links = p.links || (p.href ? [{ label: p.linkLabel || "visit ↗", href: p.href }] : []);
-
-  const toggle = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setOpen((o) => !o);
-  };
-
-  const inner =
-    <>
-      <div className="fun-card-head">
-        <span className="fun-num">{p.num}</span>
-        <span className="fun-year">{p.year}</span>
-      </div>
-      <h3>{p.title}</h3>
-      <p>{p.desc}</p>
-      <div className="fun-tags">
-        {p.tags.map((t) => <span key={t}>{t}</span>)}
-      </div>
-      {links.length > 0 &&
-        <div className="fun-links">
-          {links.map((l) =>
-            <a key={l.href} className="fun-link" href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
-          )}
-        </div>}
-      {hasDetails &&
-        <button
-          type="button"
-          className="extra-toggle"
-          onClick={toggle}
-          aria-expanded={open}>
-          {open ? "hide details ↑" : "details ↓"}
+  return (
+    <article className="fun-card" style={{ "--fun-from": c.from, "--fun-to": c.to, "--fun-ink": c.ink }}>
+      {p.image &&
+        <button type="button" className={"fun-image" + (p.imageFit === "phone" ? " phone" : "")} aria-label={"Enlarge image: " + p.imageAlt} onClick={(e) => openLightbox(e, p.image, p.imageAlt)}>
+          <img src={p.image} alt={p.imageAlt} loading="lazy" />
         </button>
       }
-      {hasDetails && open &&
-        <div className="extra-detail">
-          {p.image &&
-            <span className="fun-detail-shot" role="button" tabIndex={0}
-              aria-label={"Enlarge image: " + (p.imageAlt || "")}
-              onClick={(e) => openLightbox(e, p.image, p.imageAlt)}
-              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") openLightbox(e, p.image, p.imageAlt); }}>
-              <img className={"fun-shot whole" + (p.imageFit === "phone" ? " phone" : "")} src={p.image} alt={p.imageAlt || ""} />
-            </span>}
-          {hasBullets &&
-            <ul>
-              {p.bullets.map((b, i) => <li key={i}>{b}</li>)}
-            </ul>}
+      <p className="fun-date">{p.year}</p>
+      <h3>{p.title}</h3>
+      <p>{p.desc}</p>
+      <p className="fun-tags">{p.tags.join(", ")}</p>
+      <div className="fun-actions">
+        {links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>)}
+        {hasDetails &&
+          <button type="button" aria-expanded={open} aria-label={(open ? "Hide details: " : "Details: ") + p.title} onClick={() => setOpen(!open)}>
+            {open ? "hide details ↑" : "details ↓"}
+          </button>
+        }
+      </div>
+      {open &&
+        <div className="fun-detail">
+          <ul>
+            {p.bullets.map((b, i) => <li key={i}>{b}</li>)}
+          </ul>
         </div>
       }
-    </>;
-
-  return <div className="fun-card" style={style}>{inner}</div>;
+    </article>);
 
 }
 
 function Extras() {
+  const card = (p) => <FunCard key={p.num} p={p} index={EXTRAS.indexOf(p)} />;
   return (
     <section className="container extras-section" id="extras">
       <div className="section-head">
-        <h2><em>Fun projects.</em></h2>
-        <span className="meta">built for fun + curiosity</span>
+        <h2>Fun projects.</h2>
       </div>
-      <p className="extras-intro">
-        Smaller experiments and weekend builds — things I made because the idea wouldn't leave me alone.
-      </p>
-      <div className="extras-grid">
-        {EXTRAS.map((p, i) => <ExtraCard key={p.num} p={p} index={i} />)}
-      </div>
+      <div className="fun-grid">{EXTRAS.filter((p) => p.image).map(card)}</div>
+      <div className="fun-grid">{EXTRAS.filter((p) => !p.image).map(card)}</div>
     </section>);
 
 }
@@ -854,16 +791,15 @@ const EXPERIENCE = [
     role: "Open-Source Software Engineering Intern",
     where: "Apache Texera · UC Irvine",
     whereHref: "https://texera.io",
-    when: "May 2026 — Present",
-    category: "OPEN SOURCE / DATA SYSTEMS",
-    summary: "Building Python code export and a multi-operator results viewer for Apache Texera, an open-source data-science workflow system.",
+    when: "May 2026 – Present",
+    summary: "Texera is an open-source tool for building data science workflows. I work on exporting workflows as Python code and on viewing results from several operators at once.",
     tags: ["Python", "Scala", "TypeScript", "Angular", "GitHub Actions", "CI/CD"],
     highlights: [
-      "Implemented Python standalone-code generation for 148 Texera workflow operators, enabling execution independent of the native Scala/JVM engine.",
-      "Designed an integration-based verification framework comparing native Texera execution against generated Python outputs in GitHub CI.",
-      "Optimized workflow verification with persistent worker pools, batching, and parallel execution, reducing runtime from 32.8s to 8.0s (~4×) in a benchmark of the first 53 implemented operators.",
-      "Built a multi-operator results viewer: hover previews and pinned result windows with a tab per output port in the Angular editor, backed by port-aware result pagination in the Scala backend.",
-      "Wrote user guides and recorded tutorial videos for both features."
+      "Wrote Python code generation for 148 workflow operators, so exported workflows run without the Scala/JVM engine.",
+      "Built integration tests in GitHub CI that compare the generated Python against what Texera itself outputs.",
+      "Cut test time from 32.8s to 8.0s (about 4×) with worker pools, batching, and parallel runs, measured on the first 53 operators.",
+      "Built the results viewer: hover to preview, pin windows to compare, and switch output ports by tab. Angular in front, Scala pagination behind.",
+      "Wrote the user guides and recorded the tutorial videos for both."
     ],
     href: "https://github.com/apache/texera",
     linkLabel: "view on GitHub ↗",
@@ -881,13 +817,12 @@ const EXPERIENCE = [
     role: "Research Assistant",
     where: "Cognitive Anteater Robotics Lab · UC Irvine",
     whereHref: "https://sites.socsci.uci.edu/~jkrichma/CARL/",
-    when: "Sep 2024 — Jun 2026",
-    category: "RESEARCH / REINFORCEMENT LEARNING",
-    summary: "Reinforcement learning simulations modeling episodic-like memory and delayed gratification in cuttlefish behavior. Co-authored two peer-reviewed papers.",
+    when: "Sep 2024 – Jun 2026",
+    summary: "I simulated how cuttlefish remember past meals and wait for better food, using reinforcement learning. Co-authored two peer-reviewed papers.",
     tags: ["Python", "Machine Learning"],
     highlights: [
-      "Designed Q-learning simulations across 4 experimental conditions, achieving stable convergence under 130-second delays.",
-      "Improved decision accuracy by ~20–30% through reward tuning, punishment modeling, and cross-environment evaluation."
+      "Designed Q-learning simulations for 4 experimental conditions. They converge reliably with delays up to 130 seconds.",
+      "Raised decision accuracy by about 20 to 30% by tuning rewards, modeling punishment, and testing across environments."
     ],
     href: "#publications",
     linkLabel: "see publications ↓",
@@ -900,43 +835,25 @@ const EXPERIENCE = [
     num: "03",
     role: "Intern",
     where: "Mucci Assessment · Remote",
-    when: "Sep 2024 — Sep 2025",
-    category: "AUTOMATION / WEB",
-    summary: "Industry-sponsored consulting internship led by Prof. James A. Mucci, building websites for client projects.",
-    tags: ["REST APIs", "JavaScript", "HTML/CSS"],
-    highlights: [
-      "Integrated Google Sheets API to automatically sync website content, replacing manual content updates.",
-      "Built reusable web modules for client projects, reducing duplicate development across similar website features."
-    ],
-    visual: "dashboard"
+    when: "Sep 2024 – Sep 2025",
+    summary: "Built client websites in a consulting internship led by Prof. James A. Mucci.",
+    result: "Synced website content from Google Sheets, so nobody had to update pages by hand."
   },
   {
     num: "04",
     role: "Learning Assistant",
     where: "ICS 32 · UC Irvine",
-    when: "Apr 2025 — Jun 2025",
-    category: "TEACHING / CS EDUCATION",
-    summary: "Teaching support for the ICS 32 Python programming labs.",
-    tags: ["Python"],
-    highlights: [
-      "Led weekly Python labs for 30+ students, reinforcing Python programming and core CS concepts.",
-      "Guided students through debugging, program design, and problem-solving during hands-on lab sessions."
-    ],
-    visual: "teaching"
+    when: "Apr – Jun 2025",
+    summary: "Helped teach the Python programming labs.",
+    result: "Led weekly labs for 30+ students."
   },
   {
     num: "05",
-    role: "Volunteer · Field Study",
-    where: "WISE PAC · UC Irvine School of Social Ecology",
+    role: "Volunteer",
+    where: "WISE PAC · UC Irvine",
     when: "Oct 2024",
-    category: "COMMUNITY / MENTAL HEALTH",
-    summary: "Student organization advocating mental-health awareness and supporting students who feel stressed or depressed.",
-    tags: ["Writing", "Event Planning"],
-    highlights: [
-      "Wrote the weekly newsletter promoting mental-health awareness and campus resources.",
-      "Organized events throughout the quarter to support students dealing with stress."
-    ],
-    visual: "wellness"
+    summary: "A student organization that supports students who feel stressed or depressed.",
+    result: "Wrote the weekly newsletter on mental health and campus resources."
   }
 ];
 
@@ -946,11 +863,7 @@ function ExperienceCard({ e, featured }) {
   return (
     <article className={"project-card" + (featured ? " featured" : "") + (compact ? " compact" : "")}>
       <div className="project-card-text">
-        <div className="project-card-meta">
-          <span className="project-card-num">{e.num}</span>
-          <span className="project-card-cat">{e.category}</span>
-          <span className="project-card-year">{e.when}</span>
-        </div>
+        <p className="project-card-year">{e.when}</p>
         <h3>{e.role}</h3>
         <div className="exp-where">
           {e.whereHref ?
@@ -959,9 +872,7 @@ function ExperienceCard({ e, featured }) {
         </div>
         <p className="project-card-summary">{e.summary}</p>
         <Bullets items={e.highlights} />
-        <div className="project-card-tags">
-          {e.tags.map((t) => <span key={t}>{t}</span>)}
-        </div>
+        <p className="card-tags">{e.tags.join(", ")}</p>
         <div className="card-links">
           {e.href &&
             <a className="project-card-link" href={e.href} {...(e.href.startsWith("#") ? {} : { target: "_blank", rel: "noreferrer" })}>
@@ -1000,13 +911,19 @@ function Experience() {
     <section className="container" id="experience">
       <div className="section-head">
         <h2>Experience.</h2>
-        <span className="meta">open source · research · work · teaching</span>
       </div>
       <div className="project-list">
         {EXPERIENCE.slice(0, 2).map((e, i) => <ExperienceCard key={e.num} e={e} featured={i === 0} />)}
       </div>
-      <div className="mini-grid">
-        {EXPERIENCE.slice(2).map((e) => <MiniCard key={e.num} item={e} title={e.role} when={e.when} sub={e.where} />)}
+      <div className="role-grid">
+        {EXPERIENCE.slice(2).map((e) =>
+          <article className="role-card" key={e.num}>
+            <p className="project-card-year">{e.when}</p>
+            <h3>{e.role}</h3>
+            <p className="exp-where">{e.where}</p>
+            <p>{e.summary} {e.result}</p>
+          </article>
+        )}
       </div>
     </section>);
 
@@ -1019,13 +936,12 @@ const PUBLICATIONS = [
     title: "Episodic-like memory in a simulation of cuttlefish behavior",
     venue: "Scientific Reports · 2025",
     year: "2025",
-    category: "PEER-REVIEWED / NATURE",
     authors: "Kandimalla, S., Wong, Q. Y., Zheng, K. et al.",
-    summary: "Computational model of episodic-like memory in cuttlefish foraging behavior, validating biological plausibility through Q-learning simulations.",
+    summary: "A Q-learning model of how cuttlefish use memories of past meals to decide where and when to look for food.",
     tags: ["Python", "Q-learning", "NumPy", "Cognitive Modeling"],
     highlights: [
-      "Reinforcement-learning simulations across four delay/reward conditions, with stable convergence up to 130s delays.",
-      "Co-authored figures, statistical analyses, and the simulation framework in Python."
+      "Ran simulations across four delay and reward conditions, with delays up to 130 seconds.",
+      "Worked on the figures, statistics, and Python simulation code."
     ],
     href: "https://www.nature.com/articles/s41598-025-31950-x",
     linkLabel: "read on Nature ↗",
@@ -1040,12 +956,11 @@ const PUBLICATIONS = [
     title: "Delayed Gratification in a Robotic Model of Cuttlefish Behavior",
     venue: "Lecture Notes in Artificial Intelligence · Springer Nature · 2026",
     year: "2026",
-    category: "PEER-REVIEWED / SPRINGER",
     authors: "Wong, Q. Y., Zheng, K. et al.",
-    summary: "Robotic and simulated model of how cuttlefish trade immediate rewards for better delayed ones, extending our reinforcement-learning framework to self-control behavior.",
+    summary: "Cuttlefish will skip food now to get better food later. We modeled that choice in simulation and on a robot.",
     tags: ["Python", "Reinforcement Learning", "Robotics", "Cognitive Modeling"],
     highlights: [
-      "Modeled delayed-gratification behavior with reward tuning and punishment modeling across experimental conditions."
+      "Modeled the waiting behavior by tuning rewards and punishments across conditions."
     ],
     href: null,
     visual: "publication",
@@ -1056,14 +971,38 @@ const PUBLICATIONS = [
   }
 ];
 
+function PublicationCard({ p, featured }) {
+  return (
+    <article className={"project-card" + (featured ? " featured" : "")}>
+      <div className="project-card-text">
+        <p className="project-card-year">{p.year}</p>
+        <h3>{p.title}</h3>
+        <div className="pub-authors">{p.authors}</div>
+        <div className="pub-venue">{p.venue}</div>
+        <p className="project-card-summary">{p.summary}</p>
+        <Bullets items={p.highlights} />
+        <p className="card-tags">{p.tags.join(", ")}</p>
+        {p.href &&
+          <a className="project-card-link" href={p.href} target="_blank" rel="noreferrer">
+            {p.linkLabel || "read paper ↗"}
+          </a>
+        }
+      </div>
+      <div className="project-card-visual">
+        <CardVisual item={p} />
+      </div>
+    </article>);
+
+}
+
 function Publications() {
   return (
     <section className="container" id="publications">
       <div className="section-head">
         <h2><em>Publications.</em></h2>
       </div>
-      <div className="mini-grid two">
-        {PUBLICATIONS.map((p) => <MiniCard key={p.num} item={p} title={p.title} when={p.year} sub={p.authors} venue={p.venue} />)}
+      <div className="project-list">
+        {PUBLICATIONS.map((p, i) => <PublicationCard key={p.num} p={p} featured={i === 0} />)}
       </div>
     </section>);
 
@@ -1071,21 +1010,10 @@ function Publications() {
 
 /* ---------- SKILLS ---------- */
 const SKILLS = [
-  { group: "Languages", items: [
-    { name: "Python" }, { name: "Java" }, { name: "Scala" }, { name: "C++" },
-    { name: "JavaScript" }, { name: "TypeScript" }, { name: "SQL" }
-  ]},
-  { group: "Frameworks & Tools", items: [
-    { name: "React" }, { name: "Flask" }, { name: "Pandas" }, { name: "Java Servlets" },
-    { name: "PostgreSQL" }, { name: "MySQL" }, { name: "MongoDB" }, { name: "Docker" },
-    { name: "Kubernetes" }, { name: "AWS" }, { name: "Git" }, { name: "GitHub Actions" },
-    { name: "HTML" }, { name: "CSS" }
-  ]},
-  { group: "Topics", items: [
-    { name: "Data Structures & Algorithms" }, { name: "REST APIs" }, { name: "CI/CD" },
-    { name: "Information Retrieval" }, { name: "Machine Learning" },
-    { name: "Reinforcement Learning" }, { name: "Data Mining" }
-  ]}
+  { group: "Languages", items: ["Python", "Java", "Scala", "C++", "JavaScript", "TypeScript", "SQL"] },
+  { group: "Web & data", items: ["React", "Flask", "Java Servlets", "REST APIs", "PostgreSQL", "MySQL", "MongoDB"] },
+  { group: "Tools", items: ["Docker", "Kubernetes", "AWS", "Git", "GitHub Actions", "CI/CD"] },
+  { group: "ML & CS", items: ["Machine Learning", "Reinforcement Learning", "Information Retrieval", "Data Mining", "Pandas", "Data Structures & Algorithms"] }
 ];
 
 function Skills() {
@@ -1093,18 +1021,13 @@ function Skills() {
     <section className="container" id="skills">
       <div className="section-head">
         <h2>Skills.</h2>
-        <span className="meta"></span>
       </div>
       <div className="skills-grid">
         {SKILLS.map((g) =>
         <div className="skill-group" key={g.group}>
             <h4>{g.group}</h4>
             <ul>
-              {g.items.map((i) =>
-            <li key={i.name}>
-                  <span>{i.name}</span>
-                </li>
-            )}
+              {g.items.map((name) => <li key={name}>{name}</li>)}
             </ul>
           </div>
         )}
@@ -1115,14 +1038,14 @@ function Skills() {
 
 /* ---------- THINGS I LIKE ---------- */
 const LIKES = [
-  { kind: "Drinking",  title: "matcha breaks",     by: "my afternoon ritual",   img: "public/assets/matcha.webp" },
-  { kind: "Listening", title: "k-pop playlists",   by: "on every walk",         img: "public/assets/kpop.webp" },
-  { kind: "Playing",   title: "ping pong",         by: "loudly, badly",         img: "public/assets/pingpong.webp" },
-  { kind: "Playing",   title: "badminton",         by: "weekend regulars",      img: "public/assets/badminton.webp" },
-  { kind: "Reading",   title: "books",             by: "stacks by the bed",     img: "public/assets/books.webp" },
-  { kind: "Building",  title: "coding",             by: "keyboard hum",          img: "public/assets/laptop.webp" },
-  { kind: "Studying",  title: "cuttlefish",        by: "my research muse",      img: "public/assets/cuttlefish.webp" },
-  { kind: "Doing",     title: "research",          by: "questions on questions", img: "public/assets/research.webp" }
+  { title: "matcha", img: "public/assets/stickers/matcha.webp" },
+  { title: "k-pop", img: "public/assets/stickers/kpop.webp" },
+  { title: "ping pong", img: "public/assets/stickers/pingpong.webp" },
+  { title: "badminton", img: "public/assets/stickers/badminton.webp" },
+  { title: "books", img: "public/assets/stickers/books.webp" },
+  { title: "coding", img: "public/assets/stickers/laptop.webp" },
+  { title: "cuttlefish", img: "public/assets/stickers/cuttlefish.webp" },
+  { title: "research", img: "public/assets/stickers/research.webp" }
 ];
 
 function Likes() {
@@ -1131,7 +1054,6 @@ function Likes() {
       <div className="container">
         <div className="section-head">
           <h2>Things I <em>like.</em></h2>
-          <span className="meta">a small archive</span>
         </div>
         <div className="likes-grid">
           {LIKES.map((l, i) =>
@@ -1139,9 +1061,7 @@ function Likes() {
               <div className="like-photo">
                 <img src={l.img} alt={l.title} loading="lazy" />
               </div>
-              <span className="kind">{l.kind}</span>
               <span className="title">{l.title}</span>
-              <span className="by">{l.by}</span>
             </div>
           )}
         </div>
@@ -1154,29 +1074,12 @@ function Likes() {
 function Contact() {
   return (
     <section className="contact container" id="contact">
-      <p className="eyebrow">last stop</p>
-      <h2><em>Say hello.</em></h2>
+      <h2>Say hello.</h2>
       <p>
-        Open to software engineering internships, full-time roles, and AI/ML research.
-        Drop me a line — I read everything.
+        I'm open to software engineering internships, full-time roles, and
+        AI/ML research. Email is the best way to reach me.
       </p>
-      <div className="contact-links">
-        <a className="contact-link" href="mailto:zhengj29@uci.edu">
-          <span className="dot"></span> zhengj29@uci.edu
-        </a>
-        <a className="contact-link" href="https://github.com/kz930" target="_blank" rel="noreferrer">
-          <span className="dot" style={{ background: "#6b4a52" }}></span> github / kz930
-        </a>
-        <a className="contact-link" href="https://www.linkedin.com/in/kary-zheng-30451b244/" target="_blank" rel="noreferrer">
-          <span className="dot" style={{ background: "#b1979e" }}></span> linkedin / kary-zheng
-        </a>
-        <a className="contact-link" href="https://x.com/kary_builds" target="_blank" rel="noreferrer">
-          <span className="dot" style={{ background: "#8fb3cc" }}></span> dev journal / @kary_builds
-        </a>
-        <a className="contact-link" href="resume.pdf" target="_blank" rel="noreferrer">
-          <span className="dot" style={{ background: "#e09878" }}></span> view résumé ↗
-        </a>
-      </div>
+      <ProfileLinks contact />
     </section>);
 
 }
@@ -1212,13 +1115,13 @@ function Vinyl() {
         onClick={() => setOpen((o) => !o)}
         role="button"
         tabIndex={0}
-        aria-label={open ? "Hide music player" : "Show music player"}
+        aria-label={open ? "Hide music player" : "Play lo-fi music"}
         onKeyDown={(ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setOpen((o) => !o); } }}
         title={open ? "hide player" : "show player"}>
         <div className="disk"></div>
         <div className="vinyl-info">
-          <span className="now">{open ? "now showing" : "on repeat"}</span>
-          <span>{open ? `${track.t} — ${track.a}` : "open the player"}</span>
+          <span className="now">{open ? "now showing" : "lo-fi"}</span>
+          <span>{open ? `${track.t}, ${track.a}` : "click to play"}</span>
         </div>
       </div>
       {open &&
@@ -1229,7 +1132,7 @@ function Vinyl() {
             height="30"
             frameBorder="0"
             allowFullScreen
-            title="Ditto — NewJeans"
+            title="Ditto, NewJeans"
           />
         </div>
       }
@@ -1256,12 +1159,16 @@ function App() {
   const t = TWEAK_DEFAULTS;
 
   useEffect(() => {
+    document.documentElement.style.setProperty("--word-gap", `${t.wordGap}em`);
+  }, [t.wordGap]);
+
+  useEffect(() => {
     document.documentElement.style.setProperty("--terracotta", t.accentColor);
   }, [t.accentColor]);
 
   const handleEnter = () => {
     setStage("exiting");
-    setTimeout(() => setStage("world"), 350);
+    setTimeout(() => setStage("world"), 700);
   };
 
   return (
@@ -1274,7 +1181,6 @@ function App() {
       <>
           <TopNav />
           <Welcome />
-          <About />
           <Experience />
           <Projects />
           <Publications />
@@ -1285,6 +1191,7 @@ function App() {
           <footer className="footer">
             <span>© 2026 Kary Zheng</span>
           </footer>
+          <Vinyl />
           <Lightbox />
 
         </>
