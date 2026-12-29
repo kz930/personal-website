@@ -1706,3 +1706,21 @@ a:focus-visible, button:focus-visible {
   .fun-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .fun-grid + .fun-grid { margin-top: 18px; }
 }
+
+/* pictures: whole image, never cut, in frames of one size */
+.project-card.featured { padding: 38px 42px; }
+@media (min-width: 761px) {
+  .project-card:has(.project-card-visual), .project-card.featured:has(.project-card-visual) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .project-card .project-card-visual { align-self: center; position: static; }
+}
+.project-card-visual:has(> .card-shot-btn) { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; padding: 18px; border-radius: 12px; background: rgba(94, 65, 72, 0.07); }
+.project-card-visual > .card-shot-btn { width: 100%; max-width: none; margin: 0; }
+.project-card-visual > .card-shot-btn .card-shot { width: 100%; border-radius: 6px; }
+.fun-image, .fun-image.phone { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; padding: 16px; }
+.fun-image img { width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: 6px; object-fit: contain; }
+.fun-image.phone img { width: auto; height: 100%; margin: 0; border-radius: 0; clip-path: inset(0.1% 2.4% 0.9% 1.8% round 13% / 6.5%); }
+@media (max-width: 640px) {
+  .project-card.featured { padding: 26px 24px; }
+  .project-card-visual:has(> .card-shot-btn) { padding: 12px; }
+}
+@media (min-width: 761px) and (max-width: 1100px) { .project-card, .project-card.featured { padding: 32px; } }
