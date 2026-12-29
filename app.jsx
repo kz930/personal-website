@@ -7,7 +7,6 @@ const { useState, useEffect, useRef } = React;
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "mode": "day",
-  "wordGap": 0.35,
   "accentColor": "#c4714a"
 } /*EDITMODE-END*/;
 
@@ -16,9 +15,6 @@ function Landing({ onEnter, exiting }) {
   const script = [
   { type: "cmd", prompt: "kary@world", path: "~", text: "whoami" },
   { type: "out", text: "kary zheng — software engineer" },
-  { type: "blank" },
-  { type: "cmd", prompt: "kary@world", path: "~", text: "echo \"hello world\"" },
-  { type: "out", text: "hello world", accent: true },
   { type: "blank" },
   { type: "cmd", prompt: "kary@world", path: "~", text: "open ./world" }];
 
@@ -39,10 +35,10 @@ function Landing({ onEnter, exiting }) {
     };
   }, [doneTyping]);
 
-  // once typing finishes, walk in automatically (the button still works instantly)
+  // once typing finishes, walk in automatically
   useEffect(() => {
     if (!doneTyping) return;
-    const t = setTimeout(onEnter, 1400);
+    const t = setTimeout(onEnter, 250);
     return () => clearTimeout(t);
   }, [doneTyping]);
 
@@ -53,16 +49,16 @@ function Landing({ onEnter, exiting }) {
 
     // for non-typed lines (blank, output), pause briefly then advance
     if (line.type === "blank" || line.type === "out") {
-      const t = setTimeout(() => {setLineIdx(lineIdx + 1);setCharIdx(0);}, line.type === "out" ? 380 : 200);
+      const t = setTimeout(() => {setLineIdx(lineIdx + 1);setCharIdx(0);}, line.type === "out" ? 160 : 50);
       return () => clearTimeout(t);
     }
 
     if (charIdx < target.length) {
-      const delay = 38 + Math.random() * 50;
+      const delay = 14 + Math.random() * 16;
       const t = setTimeout(() => setCharIdx(charIdx + 1), delay);
       return () => clearTimeout(t);
     } else {
-      const t = setTimeout(() => {setLineIdx(lineIdx + 1);setCharIdx(0);}, 420);
+      const t = setTimeout(() => {setLineIdx(lineIdx + 1);setCharIdx(0);}, 100);
       return () => clearTimeout(t);
     }
   }, [lineIdx, charIdx]);
@@ -111,13 +107,6 @@ function Landing({ onEnter, exiting }) {
           }
         </div>
       </div>
-
-      <div className={"landing-cta" + (doneTyping ? " show" : "")}>
-        <span className="hint">taking you in…</span>
-        <button className="btn" onClick={onEnter}>
-          Enter Kary's World <span style={{ opacity: 0.7 }}>↗</span>
-        </button>
-      </div>
     </div>);
 
 }
@@ -136,16 +125,13 @@ function Welcome() {
   }, []);
   return (
     <section className="welcome" id="welcome">
-      <h1 className={revealed ? "in" : ""}>
-        <span className="word">Welcome</span>
-        <span className="word">to</span>
-        <span className="word"><em>Kary's</em></span>
-        <span className="word accent">World!</span>
-      </h1>
+      <p className="hero-eyebrow">welcome to Kary's world <span aria-hidden="true">✦</span></p>
+      <h1>Kary Zheng</h1>
+      <p className="hero-tagline">Software engineer building apps, data tools, and research simulations.</p>
       <p className="hero-id">
+        <span>Open source at Apache Texera</span><span className="sep"> · </span>
         <span>CS + Psych at UC Irvine</span><span className="sep"> · </span>
-        <span>Open-source engineer at Apache Texera</span><span className="sep"> · </span>
-        <span>Looking for SWE internships and full-time roles</span>
+        <span>Open to SWE internships and full-time roles</span>
       </p>
 
       <div className="hero-links">
@@ -296,6 +282,24 @@ const PROJECTS = [
   },
   {
     num: "02",
+    title: "LifeLink",
+    year: "Apr 2026",
+    category: "AI / HEALTHCARE / HARDWARE",
+    summary: "AI-powered CPR emergency-response platform with voice coaching, SOS coordination, and live compression feedback.",
+    tags: ["React", "TypeScript", "Web Serial"],
+    highlights: [
+      "Built an AI CPR voice agent with ElevenLabs, delivering real-time CPR instructions through a React/TypeScript frontend.",
+      "Integrated Arduino sensor feedback via Web Serial, enabling live compression feedback in an end-to-end demo.",
+      "Connected SOS activation, AED routing, volunteer alerts, and patient handoff into a coordinated emergency workflow."
+    ],
+    href: "https://www.lifelinkfor.us/",
+    visual: "lifelink",
+    image: "public/assets/shots/lifelink.webp",
+    imageAlt: "LifeLink live CPR session: compression-depth meter, breathing prompt, voice coaching and responder map",
+    imageFit: "phone"
+  },
+  {
+    num: "03",
     title: "Scalable Search Engine",
     year: "Jan 2026 — Mar 2026",
     category: "SYSTEMS / INFORMATION RETRIEVAL",
@@ -310,7 +314,7 @@ const PROJECTS = [
     visual: "search"
   },
   {
-    num: "03",
+    num: "04",
     title: "Fabflix",
     year: "Jan 2026 — Mar 2026",
     category: "FULL-STACK / CLOUD",
@@ -327,24 +331,6 @@ const PROJECTS = [
     image: "public/assets/shots/fabflix.webp",
     imageAlt: "Fabflix movie list: Comedy titles sorted by rating, with sort and page-size controls and add-to-cart buttons",
     imagePos: "left top"
-  },
-  {
-    num: "04",
-    title: "LifeLink",
-    year: "Apr 2026",
-    category: "AI / HEALTHCARE / HARDWARE",
-    summary: "AI-powered CPR emergency-response platform with voice coaching, SOS coordination, and live compression feedback.",
-    tags: ["React", "TypeScript", "Web Serial"],
-    highlights: [
-      "Built an AI CPR voice agent with ElevenLabs, delivering real-time CPR instructions through a React/TypeScript frontend.",
-      "Integrated Arduino sensor feedback via Web Serial, enabling live compression feedback in an end-to-end demo.",
-      "Connected SOS activation, AED routing, volunteer alerts, and patient handoff into a coordinated emergency workflow."
-    ],
-    href: "https://www.lifelinkfor.us/",
-    visual: "lifelink",
-    image: "public/assets/shots/lifelink.webp",
-    imageAlt: "LifeLink live CPR session: compression-depth meter, breathing prompt, voice coaching and responder map",
-    imageFit: "phone"
   },
   {
     num: "05",
@@ -724,7 +710,7 @@ function ProjectVisual({ kind, badge }) {
   }
 }
 
-// bullet list; on phones only the first two show until "show more" is tapped
+// bullet list; long lists show the first two until "show more" is clicked
 function Bullets({ items }) {
   const [open, setOpen] = useState(false);
   const extra = items.length - 2;
@@ -740,6 +726,40 @@ function Bullets({ items }) {
         </button>
       }
     </>);
+
+}
+
+// compact card for everything that isn't a headline item; the full story opens on click
+function MiniCard({ item, title, when, sub, venue }) {
+  const [open, setOpen] = useState(false);
+  const id = "details-" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  return (
+    <article className="mini-card">
+      <div className="mini-card-meta">
+        <span className="project-card-num">{item.num}</span>
+        <span className="project-card-year">{when}</span>
+      </div>
+      <h3>{title}</h3>
+      {sub && <div className="mini-card-sub">{sub}</div>}
+      {venue && <div className="pub-venue">{venue}</div>}
+      <p className="project-card-summary">{item.summary}</p>
+      <div className="project-card-tags">
+        {item.tags.map((t) => <span key={t}>{t}</span>)}
+      </div>
+      <div className="mini-card-actions">
+        <button type="button" className="mini-toggle" aria-expanded={open} aria-controls={id} aria-label={(open ? "Hide details: " : "Details: ") + title} onClick={() => setOpen(!open)}>
+          {open ? "hide details ↑" : "details ↓"}
+        </button>
+        {item.href &&
+          <a className="project-card-link" href={item.href} target="_blank" rel="noreferrer">{item.linkLabel || "visit project ↗"}</a>}
+      </div>
+      <div id={id} className="mini-card-detail" hidden={!open}>
+        {open && item.image && <CardVisual item={item} />}
+        <ul className="project-card-bullets open">
+          {item.highlights.map((h, i) => <li key={i}>{h}</li>)}
+        </ul>
+      </div>
+    </article>);
 
 }
 
@@ -782,7 +802,10 @@ function Projects() {
         <span className="meta">engineering · product builds</span>
       </div>
       <div className="project-list">
-        {PROJECTS.map((p, i) => <ProjectCard key={p.num} p={p} featured={i < 2} />)}
+        {PROJECTS.slice(0, 2).map((p) => <ProjectCard key={p.num} p={p} featured />)}
+      </div>
+      <div className="mini-grid">
+        {PROJECTS.slice(2).map((p) => <MiniCard key={p.num} item={p} title={p.title} when={p.year} />)}
       </div>
     </section>);
 
@@ -1031,7 +1054,10 @@ function Experience() {
         <span className="meta">open source · research · work · teaching</span>
       </div>
       <div className="project-list">
-        {EXPERIENCE.map((e, i) => <ExperienceCard key={e.num} e={e} featured={i === 0} />)}
+        {EXPERIENCE.slice(0, 2).map((e, i) => <ExperienceCard key={e.num} e={e} featured={i === 0} />)}
+      </div>
+      <div className="mini-grid">
+        {EXPERIENCE.slice(2).map((e) => <MiniCard key={e.num} item={e} title={e.role} when={e.when} sub={e.where} />)}
       </div>
     </section>);
 
@@ -1081,44 +1107,14 @@ const PUBLICATIONS = [
   }
 ];
 
-function PublicationCard({ p, featured }) {
-  return (
-    <article className={"project-card" + (featured ? " featured" : "")}>
-      <div className="project-card-text">
-        <div className="project-card-meta">
-          <span className="project-card-num">{p.num}</span>
-          <span className="project-card-cat">{p.category}</span>
-          <span className="project-card-year">{p.year}</span>
-        </div>
-        <h3>{p.title}</h3>
-        <div className="pub-authors">{p.authors}</div>
-        <div className="pub-venue">{p.venue}</div>
-        <p className="project-card-summary">{p.summary}</p>
-        <Bullets items={p.highlights} />
-        <div className="project-card-tags">
-          {p.tags.map((t) => <span key={t}>{t}</span>)}
-        </div>
-        {p.href &&
-          <a className="project-card-link" href={p.href} target="_blank" rel="noreferrer">
-            {p.linkLabel || "read paper ↗"}
-          </a>
-        }
-      </div>
-      <div className="project-card-visual">
-        <CardVisual item={p} />
-      </div>
-    </article>);
-
-}
-
 function Publications() {
   return (
     <section className="container" id="publications">
       <div className="section-head">
         <h2><em>Publications.</em></h2>
       </div>
-      <div className="project-list">
-        {PUBLICATIONS.map((p, i) => <PublicationCard key={p.num} p={p} featured={i === 0} />)}
+      <div className="mini-grid two">
+        {PUBLICATIONS.map((p) => <MiniCard key={p.num} item={p} title={p.title} when={p.year} sub={p.authors} venue={p.venue} />)}
       </div>
     </section>);
 
@@ -1311,16 +1307,12 @@ function App() {
   const t = TWEAK_DEFAULTS;
 
   useEffect(() => {
-    document.documentElement.style.setProperty("--word-gap", `${t.wordGap}em`);
-  }, [t.wordGap]);
-
-  useEffect(() => {
     document.documentElement.style.setProperty("--terracotta", t.accentColor);
   }, [t.accentColor]);
 
   const handleEnter = () => {
     setStage("exiting");
-    setTimeout(() => setStage("world"), 700);
+    setTimeout(() => setStage("world"), 350);
   };
 
   return (

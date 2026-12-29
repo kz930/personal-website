@@ -133,7 +133,7 @@ a:hover { text-decoration-color: var(--ink); }
   z-index: 2;
 }
 
-:root { --section-space: clamp(72px, 10vw, 136px); }
+:root { --section-space: clamp(64px, 7vw, 104px); }
 section { position: relative; padding-top: var(--section-space); padding-bottom: var(--section-space); z-index: 2; scroll-margin-top: 80px; }
 
 /* per-section tinted zones — full-bleed solid color, one block per section */
@@ -197,7 +197,7 @@ section#contact     { --section-tint: var(--tint-contact); }
   flex-direction: column;
   gap: 32px;
   padding: 24px;
-  transition: opacity 0.6s, transform 0.6s;
+  transition: opacity 0.35s, transform 0.35s;
 }
 .landing.exit { opacity: 0; transform: scale(1.02); pointer-events: none; }
 .landing.gone { display: none; }
@@ -270,26 +270,6 @@ section#contact     { --section-tint: var(--tint-contact); }
 }
 @keyframes blink { 50% { opacity: 0; } }
 
-.landing-cta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.5s, transform 0.5s;
-}
-.landing-cta.show { opacity: 1; transform: translateY(0); }
-.landing-cta .hint {
-  font-style: italic;
-  font-size: 14px;
-  color: var(--ink-faint);
-}
-.landing-cta button {
-  font-size: 19px;
-  padding: 16px 32px;
-}
-
 /* ============================================================
    WELCOME / WORLD SPLASH (first section after entering)
    ============================================================ */
@@ -331,13 +311,6 @@ section#contact     { --section-tint: var(--tint-contact); }
   margin-left: auto;
   margin-right: auto;
 }
-.welcome h1 .word {
-  display: inline-block;
-  margin-right: var(--word-gap, 0.55em);
-}
-.welcome h1 .word:last-child { margin-right: 0; }
-.welcome h1 .accent { color: var(--terracotta); }
-
 .welcome .sub {
   font-size: 20px;
   font-style: italic;
@@ -497,7 +470,9 @@ section#contact     { --section-tint: var(--tint-contact); }
    ABOUT (motivation, what i build)
    ============================================================ */
 .about {
-  padding: 80px 0 var(--section-space);
+  /* top/bottom only: a shorthand here would wipe out .container's side padding */
+  padding-top: 80px;
+  padding-bottom: var(--section-space);
 }
 .about-grid {
   display: grid;
@@ -1630,23 +1605,22 @@ a:focus-visible, button:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) { .welcome .hero-id { animation: none; } }
 
-/* phones: two bullets per card until "show more" */
-.bullets-more { display: none; }
+/* long lists: two bullets until "show more" */
+.project-card-bullets:not(.open) li:nth-child(n+3) { display: none; }
+.bullets-more {
+  align-self: flex-start;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--terracotta-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
 @media (max-width: 640px) {
-  .project-card-bullets:not(.open) li:nth-child(n+3) { display: none; }
-  .bullets-more {
-    display: inline-block;
-    margin: -4px 0 16px;
-    padding: 6px 0;
-    background: none;
-    border: 0;
-    font: italic 14px/1.4 inherit;
-    font-family: inherit;
-    color: var(--terracotta-ink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-  }
   /* section subtitles go under the heading instead of a squeezed column */
   .section-head { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 36px; }
   .section-head .meta:empty { display: none; }
@@ -1654,7 +1628,6 @@ a:focus-visible, button:focus-visible {
 @media (max-width: 640px) {
   .welcome .hero-id span { display: block; }
   .welcome .hero-id .sep { display: none; }
-  .bullets-more { align-self: flex-start; text-align: left; }
 }
 
 /* smaller experience roles: text-only, lighter cards */
@@ -1703,3 +1676,69 @@ a:focus-visible, button:focus-visible {
 .fun-card:hover { transform: none; }
 /* tagline removed: give the identity line room before the buttons */
 .welcome .hero-id { margin-top: 10px; margin-bottom: 30px; }
+
+/* hero: the name is the headline, "Kary's world" is the garnish */
+.welcome { min-height: 80vh; }
+.hero-eyebrow { font-style: italic; font-size: 19px; color: var(--terracotta-ink); margin: 0 0 14px; }
+.welcome h1 { font-size: clamp(60px, 10vw, 128px); margin-bottom: 20px; }
+.hero-tagline {
+  font-size: clamp(20px, 2.4vw, 27px);
+  line-height: 1.4;
+  color: var(--ink);
+  max-width: 34em;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+.welcome .hero-id { margin-top: 16px; color: var(--ink-soft); animation: none; }
+.hero-links { animation: none; }
+.welcome-marquee { margin-top: 44px; }
+
+/* compact cards: secondary projects, smaller roles, publications */
+.mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.mini-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project-list + .mini-grid { margin-top: 28px; }
+.mini-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  background: var(--paper-soft);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 24px;
+}
+.mini-card-meta { display: flex; align-items: center; gap: 12px; }
+.mini-card h3 {
+  font-family: var(--serif-display, "Fraunces", serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 23px;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--ink);
+}
+.mini-card-sub { font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
+.mini-card .project-card-tags { margin-top: 4px; }
+/* even heights while closed; an opened card grows on its own */
+.mini-grid:not(:has([aria-expanded="true"])) { align-items: stretch; }
+.mini-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: auto; }
+.mini-card-actions .project-card-link { margin-top: 0; align-self: center; }
+.mini-toggle {
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.mini-toggle:hover { color: var(--terracotta-ink); }
+.mini-toggle:focus-visible, .bullets-more:focus-visible { outline: 2px solid var(--terracotta-ink); outline-offset: 3px; border-radius: 3px; }
+.mini-card-detail:not([hidden]) { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--rule); padding-top: 14px; }
+@media (max-width: 960px) {
+  .mini-grid, .mini-grid.two { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+/* the header is two rows tall here, so start the hero below it */
+@media (max-width: 880px) { .welcome { padding-top: 136px; } }
