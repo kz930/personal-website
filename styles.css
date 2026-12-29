@@ -1724,3 +1724,14 @@ a:focus-visible, button:focus-visible {
   .project-card-visual:has(> .card-shot-btn) { padding: 12px; }
 }
 @media (min-width: 761px) and (max-width: 1100px) { .project-card, .project-card.featured { padding: 32px; } }
+
+/* skills: one colour per list, larger names */
+.skill-group { --skill: #a04a2c; }
+.skill-group:nth-child(2) { --skill: #2f5d82; }
+.skill-group:nth-child(3) { --skill: #4f6128; }
+.skill-group:nth-child(4) { --skill: #83395f; }
+.skill-group h4 { color: var(--skill); font-size: 25px; font-style: italic; padding-bottom: 10px; margin-bottom: 16px; border-bottom: 3px solid var(--skill); }
+.skill-group ul { gap: 9px; }
+.skill-group li { color: var(--ink); font-size: 19px; font-weight: 500; line-height: 1.35; }
+@media (max-width: 1100px) { .skills-grid { gap: 32px 24px; } .skill-group h4 { font-size: 23px; } .skill-group li { font-size: 18px; } }
+@media (max-width: 640px) { .skill-group li { font-size: 17px; } }
