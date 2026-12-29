@@ -214,12 +214,11 @@ function TopNav({ onLamp, mode }) {
       <nav className="nav-links">
         <a href="#experience">experience</a>
         <a href="#projects">projects</a>
-        <a href="#publications">publications</a>
-        <a href="#skills">skills</a>
         <a href="#extras">fun</a>
+        <a href="#publications" aria-label="publications"><span className="nav-long">publications</span><span className="nav-short">papers</span></a>
+        <a href="#skills">skills</a>
         <a href="#contact">contact</a>
       </nav>
-      <a className="nav-resume" href="resume.pdf" target="_blank" rel="noreferrer">résumé ↗</a>
     </header>);
 
 }
@@ -242,20 +241,6 @@ function LampCord({ mode, onPull }) {
 
 /* ---------- PROJECTS ---------- */
 const PROJECTS = [
-  {
-    num: "01",
-    title: "Scalable Search Engine",
-    year: "Jan – Mar 2026",
-    summary: "A search engine built from scratch: crawler, on-disk index, and ranking. It covers 50K+ web pages and answers queries in under 300ms.",
-    tags: ["Python", "Information Retrieval", "Data Structures"],
-    highlights: [
-      "Wrote a crawler that stays on allowed domains, avoids traps, and limits how often it hits a site.",
-      "Built the inverted index in parts and merged them on disk, so it never has to fit in memory.",
-      "Ranked results with TF-IDF, plus extra weight for HTML tags and for terms that appear close together."
-    ],
-    href: null,
-    visual: "search"
-  },
   {
     num: "02",
     title: "Fabflix",
@@ -291,6 +276,20 @@ const PROJECTS = [
     image: "public/assets/shots/edugen-lesson.webp",
     imagePos: "left top",
     imageAlt: "An Edugen lesson slide teaching breadth-first search: animated graph on the left, step 4 of 7 with the queue state on the right"
+  },
+  {
+    num: "01",
+    title: "Scalable Search Engine",
+    year: "Jan – Mar 2026",
+    summary: "A search engine built from scratch: crawler, on-disk index, and ranking. It covers 50K+ web pages and answers queries in under 300ms.",
+    tags: ["Python", "Information Retrieval", "Data Structures"],
+    highlights: [
+      "Wrote a crawler that stays on allowed domains, avoids traps, and limits how often it hits a site.",
+      "Built the inverted index in parts and merged them on disk, so it never has to fit in memory.",
+      "Ranked results with TF-IDF, plus extra weight for HTML tags and for terms that appear close together."
+    ],
+    href: null,
+    visual: "search"
   }
 ];
 
@@ -697,7 +696,7 @@ function ProjectCard({ p, featured }) {
         <h3>{p.title}</h3>
         <p className="project-card-summary">{p.summary}</p>
         <Bullets items={p.highlights} />
-        <p className="card-tags">{p.tags.join(", ")}</p>
+        <p className="card-tags">{p.tags.join(" · ")}</p>
         {p.href &&
           <a className="project-card-link" href={p.href} target="_blank" rel="noreferrer">
             {p.linkLabel || "visit project ↗"}
@@ -751,7 +750,7 @@ function FunCard({ p, index }) {
       <p className="fun-date">{p.year}</p>
       <h3>{p.title}</h3>
       <p>{p.desc}</p>
-      <p className="fun-tags">{p.tags.join(", ")}</p>
+      <p className="fun-tags">{p.tags.join(" · ")}</p>
       <div className="fun-actions">
         {links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>)}
         {hasDetails &&
@@ -872,7 +871,7 @@ function ExperienceCard({ e, featured }) {
         </div>
         <p className="project-card-summary">{e.summary}</p>
         <Bullets items={e.highlights} />
-        <p className="card-tags">{e.tags.join(", ")}</p>
+        <p className="card-tags">{e.tags.join(" · ")}</p>
         <div className="card-links">
           {e.href &&
             <a className="project-card-link" href={e.href} {...(e.href.startsWith("#") ? {} : { target: "_blank", rel: "noreferrer" })}>
@@ -981,7 +980,7 @@ function PublicationCard({ p, featured }) {
         <div className="pub-venue">{p.venue}</div>
         <p className="project-card-summary">{p.summary}</p>
         <Bullets items={p.highlights} />
-        <p className="card-tags">{p.tags.join(", ")}</p>
+        <p className="card-tags">{p.tags.join(" · ")}</p>
         {p.href &&
           <a className="project-card-link" href={p.href} target="_blank" rel="noreferrer">
             {p.linkLabel || "read paper ↗"}
@@ -1183,9 +1182,9 @@ function App() {
           <Welcome />
           <Experience />
           <Projects />
+          <Extras />
           <Publications />
           <Skills />
-          <Extras />
           <Likes />
           <Contact />
           <footer className="footer">

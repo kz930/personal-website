@@ -1022,20 +1022,6 @@ section#contact     { --section-tint: var(--tint-contact); }
 .footer-links a:hover { color: var(--ink); border-bottom-color: currentColor; }
 
 /* ---- nav résumé pill (stays visible at every width) ---- */
-.topnav .nav-resume {
-  margin-left: 28px;
-  padding: 7px 16px;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  font-size: 13px;
-  font-style: italic;
-  background: var(--ink);
-  color: var(--paper);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-}
-.topnav .nav-resume:hover { background: var(--ink-soft); border-color: var(--ink-soft); }
 .topnav .nav-links { margin-left: auto; }
 
 /* ---- linked org line on experience cards ---- */
@@ -1274,7 +1260,6 @@ a:focus-visible, button:focus-visible {
   }
   .topnav .nav-links::-webkit-scrollbar { display: none; }
   .topnav .nav-links a { display: inline !important; font-size: 14px; padding: 4px 0; }
-  .topnav .nav-resume { margin-left: auto; }
   section { scroll-margin-top: 120px; }
 }
 
@@ -1648,8 +1633,8 @@ a:focus-visible, button:focus-visible {
 .intro-text, .contact p, .project-card-summary, .project-card-bullets li, .role-card p, .fun-card p, .fun-card li { font-size: 17px; line-height: 1.6; }
 .project-card-year, .role-card .project-card-year, .fun-card .fun-date,
 .exp-where, .role-card .exp-where, .pub-authors, .pub-venue, .card-tags, .intro-text .intro-facts, .video-title,
-.topnav .nav-links a, .topnav .nav-resume, .hero-link, .welcome .hero-link, .contact .hero-link, .room-caption, .footer { font-size: 15px; font-style: normal; line-height: 1.5; }
-.topnav .nav-links a, .topnav .nav-resume, .hero-link, .footer span, .room-caption { font-style: normal; }
+.topnav .nav-links a, .hero-link, .welcome .hero-link, .contact .hero-link, .room-caption, .footer { font-size: 15px; font-style: normal; line-height: 1.5; }
+.topnav .nav-links a, .hero-link, .footer span, .room-caption { font-style: normal; }
 .project-card-link, .bullets-more { font-family: inherit; font-size: 16px; font-style: normal; letter-spacing: 0; }
 .like-card .title { font-size: 17px; }
 
@@ -1725,13 +1710,22 @@ a:focus-visible, button:focus-visible {
 }
 @media (min-width: 761px) and (max-width: 1100px) { .project-card, .project-card.featured { padding: 32px; } }
 
-/* skills: one colour per list, larger names */
-.skill-group { --skill: #a04a2c; }
-.skill-group:nth-child(2) { --skill: #2f5d82; }
-.skill-group:nth-child(3) { --skill: #4f6128; }
-.skill-group:nth-child(4) { --skill: #83395f; }
-.skill-group h4 { color: var(--skill); font-size: 25px; font-style: italic; padding-bottom: 10px; margin-bottom: 16px; border-bottom: 3px solid var(--skill); }
-.skill-group ul { gap: 9px; }
-.skill-group li { color: var(--ink); font-size: 19px; font-weight: 500; line-height: 1.35; }
-@media (max-width: 1100px) { .skills-grid { gap: 32px 24px; } .skill-group h4 { font-size: 23px; } .skill-group li { font-size: 18px; } }
-@media (max-width: 640px) { .skill-group li { font-size: 17px; } }
+/* skills: same brown as the rest of the page */
+.skill-group h4 { color: var(--ink); font-size: 21px; font-style: normal; font-weight: 600; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1.5px solid rgba(94, 65, 72, 0.35); }
+.skill-group ul { gap: 8px; }
+.skill-group li { color: var(--ink); font-size: 17px; line-height: 1.4; }
+
+/* skills line inside cards: its own colour and weight */
+.card-tags { margin-top: 6px; color: #4f6128; font-size: 17px; font-weight: 600; }
+.fun-card .fun-tags { margin-top: 6px; font-size: 16px; font-weight: 600; }
+
+/* orange is for links only; sizes match the rest of the page */
+.pub-venue { color: var(--ink-soft); }
+.fun-card .fun-tags { font-weight: 500; }
+.nav-short { display: none; }
+@media (max-width: 640px) {
+  .nav-long { display: none; }
+  .nav-short { display: inline; }
+  .topnav .nav-links { justify-content: space-between; gap: 8px; -webkit-mask-image: none; mask-image: none; }
+  .topnav .nav-links a { font-size: 14px; padding: 8px 0; }
+}
