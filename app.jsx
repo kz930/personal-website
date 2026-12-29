@@ -254,6 +254,7 @@ function About() {
         <div className="room-card">
           <div className="room"><IsoRoom /></div>
           <div className="room-caption">a quiet corner of my own.</div>
+          <Vinyl />
         </div>
       </div>
     </section>);
@@ -264,42 +265,6 @@ function About() {
 const PROJECTS = [
   {
     num: "01",
-    title: "Iron Women",
-    year: "Dec 2026",
-    category: "AI / FITNESS / IMESSAGE",
-    summary: "A fitness and food coach for women that lives in iMessage. Text how much time you have and where you are, and get a workout that fits your body, equipment, and cycle.",
-    tags: ["Node.js", "LLMs", "iMessage", "Webhooks"],
-    highlights: [
-      "Built a rules-first coach: tested rules decide workouts, logs, and reminders, while an open model interprets everyday wording.",
-      "Added food-photo logging and dinner ideas from what's in the fridge, with server-side checks on model output and built-in fallbacks.",
-      "Connected iMessage through Linq webhooks with signature checks and de-duplication, and hashed phone numbers for privacy."
-    ],
-    href: "https://iron-women-production.up.railway.app",
-    linkLabel: "try it live ↗",
-    visual: "phoenix",
-    image: "public/assets/shots/iron-women.webp",
-    imageAlt: "Iron Women home page: a phone showing an iMessage chat where the coach plans a 30-minute home workout that is easy on the knees"
-  },
-  {
-    num: "02",
-    title: "LifeLink",
-    year: "Apr 2026",
-    category: "AI / HEALTHCARE / HARDWARE",
-    summary: "AI-powered CPR emergency-response platform with voice coaching, SOS coordination, and live compression feedback.",
-    tags: ["React", "TypeScript", "Web Serial"],
-    highlights: [
-      "Built an AI CPR voice agent with ElevenLabs, delivering real-time CPR instructions through a React/TypeScript frontend.",
-      "Integrated Arduino sensor feedback via Web Serial, enabling live compression feedback in an end-to-end demo.",
-      "Connected SOS activation, AED routing, volunteer alerts, and patient handoff into a coordinated emergency workflow."
-    ],
-    href: "https://www.lifelinkfor.us/",
-    visual: "lifelink",
-    image: "public/assets/shots/lifelink.webp",
-    imageAlt: "LifeLink live CPR session: compression-depth meter, breathing prompt, voice coaching and responder map",
-    imageFit: "phone"
-  },
-  {
-    num: "03",
     title: "Scalable Search Engine",
     year: "Jan 2026 — Mar 2026",
     category: "SYSTEMS / INFORMATION RETRIEVAL",
@@ -314,7 +279,7 @@ const PROJECTS = [
     visual: "search"
   },
   {
-    num: "04",
+    num: "02",
     title: "Fabflix",
     year: "Jan 2026 — Mar 2026",
     category: "FULL-STACK / CLOUD",
@@ -333,7 +298,7 @@ const PROJECTS = [
     imagePos: "left top"
   },
   {
-    num: "05",
+    num: "03",
     title: "Edugen",
     year: "2025",
     category: "AI / EDTECH",
@@ -353,24 +318,40 @@ const PROJECTS = [
 ];
 
 const EXTRAS = [
-  { num: "a", title: "Rising Stars!", desc: "UX/UI designer for the game's interface, from menus to the in-game HUD. A playable demo is up on itch.io.", year: "Jan — Jun 2025", tags: ["Game Design", "UX/UI"], href: "https://vvilder.itch.io/rising-stars-demo", linkLabel: "play the demo ↗",
+  { num: "a", title: "Iron Women", desc: "A fitness and food coach for women that lives in iMessage. Text how much time you have and where you are, and get a workout that fits your body, equipment, and cycle.", year: "Dec 2026", tags: ["Node.js", "LLMs", "iMessage", "Webhooks"], href: "https://iron-women-production.up.railway.app", linkLabel: "try it live ↗",
+    image: "public/assets/shots/iron-women.webp", imageAlt: "Iron Women home page: a phone showing an iMessage chat where the coach plans a 30-minute home workout that is easy on the knees",
+    bullets: [
+      "Built a rules-first coach: tested rules decide workouts, logs, and reminders, while an open model interprets everyday wording.",
+      "Added food-photo logging and dinner ideas from what's in the fridge, with server-side checks on model output and built-in fallbacks.",
+      "Connected iMessage through Linq webhooks with signature checks and de-duplication, and hashed phone numbers for privacy."
+    ]
+  },
+  { num: "b", title: "LifeLink", desc: "AI-powered CPR emergency-response platform with voice coaching, SOS coordination, and live compression feedback.", year: "Apr 2026", tags: ["React", "TypeScript", "Web Serial"], href: "https://www.lifelinkfor.us/", linkLabel: "visit project ↗",
+    image: "public/assets/shots/lifelink.webp", imageFit: "phone", imageAlt: "LifeLink live CPR session: compression-depth meter, breathing prompt, voice coaching and responder map",
+    bullets: [
+      "Built an AI CPR voice agent with ElevenLabs, delivering real-time CPR instructions through a React/TypeScript frontend.",
+      "Integrated Arduino sensor feedback via Web Serial, enabling live compression feedback in an end-to-end demo.",
+      "Connected SOS activation, AED routing, volunteer alerts, and patient handoff into a coordinated emergency workflow."
+    ]
+  },
+  { num: "c", title: "Rising Stars!", desc: "UX/UI designer for the game's interface, from menus to the in-game HUD. A playable demo is up on itch.io.", year: "Jan — Jun 2025", tags: ["Game Design", "UX/UI"], href: "https://vvilder.itch.io/rising-stars-demo", linkLabel: "play the demo ↗",
     image: "public/assets/shots/rising-stars.webp", imageAlt: "Rising Stars battle screen with the Main Attack, Skills, Act and Items menu",
     bullets: []
   },
-  { num: "b", title: "PhoenixConnect", desc: "Hackathon disaster-response web app mapping real-time wildfire data, shelters, and community reports.", year: "Jan 2025", tags: ["Flask", "MongoDB", "REST APIs"], links: [{ label: "view on GitHub ↗", href: "https://github.com/atomar1/phoenixconnect" }, { label: "see on Devpost ↗", href: "https://devpost.com/software/phoenixconnect" }],
+  { num: "d", title: "PhoenixConnect", desc: "Hackathon disaster-response web app mapping real-time wildfire data, shelters, and community reports.", year: "Jan 2025", tags: ["Flask", "MongoDB", "REST APIs"], links: [{ label: "view on GitHub ↗", href: "https://github.com/atomar1/phoenixconnect" }, { label: "see on Devpost ↗", href: "https://devpost.com/software/phoenixconnect" }],
     bullets: [
       "Built a disaster response app using NASA and Google Maps APIs to map real-time wildfire data and shelters.",
       "Developed Flask and MongoDB backend services for user reports, improving access to emergency updates."
     ]
   },
-  { num: "c", title: "Lingualize", desc: "LLM writing assistant that refines language while tracking changes in emotional tone.", year: "Sep 2024 — Sep 2025", tags: ["Python", "Streamlit", "LLMs", "Emotion Analysis"], href: "https://github.com/Jerry4232/Lingualize", linkLabel: "view on GitHub ↗",
+  { num: "e", title: "Lingualize", desc: "LLM writing assistant that refines language while tracking changes in emotional tone.", year: "Sep 2024 — Sep 2025", tags: ["Python", "Streamlit", "LLMs", "Emotion Analysis"], href: "https://github.com/Jerry4232/Lingualize", linkLabel: "view on GitHub ↗",
     bullets: [
       "Designed pipeline integrating APIs for emotion analysis and text generation.",
       "Developed Streamlit interface for real-time user interaction.",
       "Evaluated how LLM outputs affect emotional tone using automated analysis."
     ]
   },
-  { num: "d", title: "Starlight Supermarket", desc: "A supermarket-management game where I led the overall design direction — gameplay, economy, and progression.", year: "Apr 2025", tags: ["Game Design", "Systems Design", "Economy Balancing"], href: null,
+  { num: "f", title: "Starlight Supermarket", desc: "A supermarket-management game where I led the overall design direction — gameplay, economy, and progression.", year: "Apr 2025", tags: ["Game Design", "Systems Design", "Economy Balancing"], href: null,
     bullets: [
       "Led the overall game design direction, including core gameplay mechanics, economic systems, and player progression.",
       "Owned macro-level planning (economy balance, content pacing, unlock systems) and micro-level design (product pricing, customer behavior, inventory mechanics).",
@@ -763,37 +744,6 @@ function MiniCard({ item, title, when, sub, venue }) {
 
 }
 
-function ProjectCard({ p, featured }) {
-  // no real screenshot -> text-only card, same rule as experience
-  const compact = !p.image;
-  return (
-    <article className={"project-card" + (featured ? " featured" : "") + (compact ? " compact" : "")}>
-      <div className="project-card-text">
-        <div className="project-card-meta">
-          <span className="project-card-num">{p.num}</span>
-          <span className="project-card-cat">{p.category}</span>
-          <span className="project-card-year">{p.year}</span>
-        </div>
-        <h3>{p.title}</h3>
-        <p className="project-card-summary">{p.summary}</p>
-        <Bullets items={p.highlights} />
-        <div className="project-card-tags">
-          {p.tags.map((t) => <span key={t}>{t}</span>)}
-        </div>
-        {p.href &&
-          <a className="project-card-link" href={p.href} target="_blank" rel="noreferrer">
-            {p.linkLabel || "visit project ↗"}
-          </a>
-        }
-      </div>
-      {!compact &&
-      <div className="project-card-visual">
-        <CardVisual item={p} />
-      </div>}
-    </article>);
-
-}
-
 function Projects() {
   return (
     <section className="container" id="projects">
@@ -801,11 +751,8 @@ function Projects() {
         <h2>Projects.</h2>
         <span className="meta">engineering · product builds</span>
       </div>
-      <div className="project-list">
-        {PROJECTS.slice(0, 2).map((p) => <ProjectCard key={p.num} p={p} featured />)}
-      </div>
       <div className="mini-grid">
-        {PROJECTS.slice(2).map((p) => <MiniCard key={p.num} item={p} title={p.title} when={p.year} />)}
+        {PROJECTS.map((p) => <MiniCard key={p.num} item={p} title={p.title} when={p.year} />)}
       </div>
     </section>);
 
@@ -816,7 +763,9 @@ const FUN_COLORS = [
   { from: "#d6e6ef", to: "#a8c8dc", ink: "#2c4a63" },  // light blue
   { from: "#dee9c5", to: "#bcd098", ink: "#3d4a1f" },  // matcha
   { from: "#dce0e9", to: "#bec5d4", ink: "#39425a" },  // lilac
-  { from: "#fde4b8", to: "#f5c87a", ink: "#6b4910" }   // honey
+  { from: "#fde4b8", to: "#f5c87a", ink: "#6b4910" },  // honey
+  { from: "#f3dcd8", to: "#e3b9b3", ink: "#6b3a3a" },  // rose
+  { from: "#d5e6e0", to: "#a9cbc0", ink: "#24493f" }   // sage
 ];
 
 function ExtraCard({ p, index }) {
@@ -867,7 +816,7 @@ function ExtraCard({ p, index }) {
               aria-label={"Enlarge image: " + (p.imageAlt || "")}
               onClick={(e) => openLightbox(e, p.image, p.imageAlt)}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") openLightbox(e, p.image, p.imageAlt); }}>
-              <img className="fun-shot" src={p.image} alt={p.imageAlt || ""} />
+              <img className={"fun-shot whole" + (p.imageFit === "phone" ? " phone" : "")} src={p.image} alt={p.imageAlt || ""} />
             </span>}
           {hasBullets &&
             <ul>
@@ -1263,13 +1212,13 @@ function Vinyl() {
         onClick={() => setOpen((o) => !o)}
         role="button"
         tabIndex={0}
-        aria-label={open ? "Hide music player" : "Play lo-fi music"}
+        aria-label={open ? "Hide music player" : "Show music player"}
         onKeyDown={(ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setOpen((o) => !o); } }}
         title={open ? "hide player" : "show player"}>
         <div className="disk"></div>
         <div className="vinyl-info">
-          <span className="now">{open ? "now showing" : "lo-fi"}</span>
-          <span>{open ? `${track.t} — ${track.a}` : "click to play"}</span>
+          <span className="now">{open ? "now showing" : "on repeat"}</span>
+          <span>{open ? `${track.t} — ${track.a}` : "open the player"}</span>
         </div>
       </div>
       {open &&
@@ -1336,7 +1285,6 @@ function App() {
           <footer className="footer">
             <span>© 2026 Kary Zheng</span>
           </footer>
-          <Vinyl />
           <Lightbox />
 
         </>

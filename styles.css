@@ -167,7 +167,6 @@ section#contact     { --section-tint: var(--tint-contact); }
   background: var(--ink);
   color: var(--paper);
   font-family: var(--serif-display);
-  font-style: italic;
   font-size: 18px;
   border: none;
   border-radius: 2px;
@@ -313,7 +312,6 @@ section#contact     { --section-tint: var(--tint-contact); }
 }
 .welcome .sub {
   font-size: 20px;
-  font-style: italic;
   color: var(--ink-soft);
   max-width: 50ch;
   margin: 0 auto 28px;
@@ -340,7 +338,6 @@ section#contact     { --section-tint: var(--tint-contact); }
   background: var(--paper-soft);
   color: var(--ink);
   font-size: 16px;
-  font-style: italic;
   text-decoration: none;
   transition: transform 0.15s, background 0.2s, color 0.2s, border-color 0.2s;
 }
@@ -460,7 +457,6 @@ section#contact     { --section-tint: var(--tint-contact); }
 }
 .topnav .nav-links a {
   font-size: 14px;
-  font-style: italic;
   color: var(--ink-soft);
   text-decoration: none;
 }
@@ -555,7 +551,6 @@ section#contact     { --section-tint: var(--tint-contact); }
   font-style: italic;
 }
 .section-head .meta {
-  font-style: italic;
   font-size: 14px;
   color: var(--ink-faint);
   letter-spacing: 0.06em;
@@ -603,13 +598,12 @@ section#contact     { --section-tint: var(--tint-contact); }
 }
 .project-card-num {
   font-family: var(--serif-display, "Fraunces", serif);
-  font-style: italic;
   font-size: 22px;
   color: var(--terracotta);
 }
 .project-card-cat {
   font-family: var(--mono, "JetBrains Mono", monospace);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -617,14 +611,13 @@ section#contact     { --section-tint: var(--tint-contact); }
 .project-card-year {
   margin-left: auto;
   font-family: var(--mono, "JetBrains Mono", monospace);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.10em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
 .project-card h3 {
   font-family: var(--serif-display, "Fraunces", serif);
-  font-style: italic;
   font-weight: 500;
   font-size: 30px;
   line-height: 1.15;
@@ -640,7 +633,6 @@ section#contact     { --section-tint: var(--tint-contact); }
 }
 .exp-where {
   font-family: var(--serif-body, Georgia, serif);
-  font-style: italic;
   font-size: 15px;
   color: var(--ink-soft);
   margin-top: -4px;
@@ -651,7 +643,6 @@ section#contact     { --section-tint: var(--tint-contact); }
   margin-top: -4px;
 }
 .pub-venue {
-  font-style: italic;
   font-size: 14px;
   color: var(--terracotta-ink);
 }
@@ -687,7 +678,7 @@ section#contact     { --section-tint: var(--tint-contact); }
 }
 .project-card-tags span {
   font-family: var(--mono, "JetBrains Mono", monospace);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: lowercase;
   padding: 4px 10px;
@@ -777,12 +768,11 @@ section#contact     { --section-tint: var(--tint-contact); }
 .fun-card-head {
   display: flex; justify-content: space-between; align-items: center;
   font-family: var(--mono, "JetBrains Mono", monospace);
-  font-size: 11px; letter-spacing: 0.10em; text-transform: uppercase;
+  font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase;
   opacity: 0.65;
 }
 .fun-card h3 {
   font-family: var(--serif-display, "Fraunces", serif);
-  font-style: italic;
   font-size: 30px; font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--fun-ink);
@@ -801,7 +791,7 @@ section#contact     { --section-tint: var(--tint-contact); }
 }
 .fun-tags span {
   font-family: var(--mono, "JetBrains Mono", monospace);
-  font-size: 10px; letter-spacing: 0.04em; text-transform: lowercase;
+  font-size: 12px; letter-spacing: 0.04em; text-transform: lowercase;
   padding: 4px 10px; border-radius: 999px;
   background: rgba(255,255,255,0.45);
   border: 1px solid rgba(255,255,255,0.55);
@@ -813,7 +803,6 @@ section#contact     { --section-tint: var(--tint-contact); }
   margin-top: 10px;
   padding: 8px 16px;
   font-family: var(--serif-display, "Fraunces", serif);
-  font-style: italic;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -862,7 +851,7 @@ section#contact     { --section-tint: var(--tint-contact); }
 }
 .about-tag {
   font-family: var(--mono, "JetBrains Mono", monospace);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: lowercase;
   color: var(--ink-soft);
@@ -898,13 +887,13 @@ section#contact     { --section-tint: var(--tint-contact); }
 .exp-row-head:hover { padding-left: 20px; background: var(--paper-soft); }
 .exp-row.open .exp-row-head { background: var(--paper-soft); padding-left: 20px; }
 .exp-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.exp-main h3 { font-size: 26px; font-style: italic; line-height: 1.15; }
-.exp-where { font-size: 14px; color: var(--ink-faint); font-style: italic; }
+.exp-main h3 { font-size: 26px; line-height: 1.15; }
+.exp-where { font-size: 14px; color: var(--ink-faint); }
 .exp-desc { font-size: 16px; color: var(--ink-soft); line-height: 1.5; }
 .exp-when {
   font-size: 12px; letter-spacing: 0.08em;
   color: var(--ink-faint); text-transform: uppercase;
-  padding-top: 8px; white-space: nowrap; font-style: italic;
+  padding-top: 8px; white-space: nowrap;
 }
 .exp-detail {
   padding: 4px 28px 32px calc(60px + 32px + 8px);
@@ -940,20 +929,17 @@ section#contact     { --section-tint: var(--tint-contact); }
   border-top: 1px solid var(--rule);
 }
 .pub-row:last-child { border-bottom: 1px solid var(--rule); }
-.pub-row .num { font-style: italic; color: var(--ink-faint); }
+.pub-row .num { color: var(--ink-faint); }
 .pub-row .pub-title {
   font-size: 22px;
-  font-style: italic;
   margin-bottom: 6px;
 }
 .pub-row .pub-meta {
   font-size: 14px;
   color: var(--ink-faint);
-  font-style: italic;
 }
 .pub-row .pub-link {
   text-align: right;
-  font-style: italic;
   font-size: 14px;
 }
 
@@ -964,7 +950,6 @@ section#contact     { --section-tint: var(--tint-contact); }
   gap: 40px 56px;
 }
 .skill-group h4 {
-  font-style: italic;
   font-size: 22px;
   margin-bottom: 14px;
   padding-bottom: 10px;
@@ -1020,21 +1005,19 @@ section#contact     { --section-tint: var(--tint-contact); }
   box-shadow: 0 12px 24px -10px rgba(61, 53, 40, 0.3);
 }
 .like-card .kind {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--terracotta-ink);
 }
 .like-card .title {
   font-size: 20px;
-  font-style: italic;
   font-family: var(--serif-display);
   line-height: 1.2;
 }
 .like-card .by {
   font-size: 14px;
   color: var(--ink-faint);
-  font-style: italic;
 }
 .like-card .like-photo {
   height: 180px;
@@ -1084,7 +1067,6 @@ section#contact     { --section-tint: var(--tint-contact); }
   background: var(--paper-soft);
   border: 1px solid var(--rule);
   border-radius: 100px;
-  font-style: italic;
   font-size: 16px;
   color: var(--ink);
   text-decoration: none;
@@ -1110,7 +1092,6 @@ section#contact     { --section-tint: var(--tint-contact); }
   font-size: 13px;
   color: var(--ink-faint);
   border-top: 1px solid var(--rule);
-  font-style: italic;
   position: relative;
   z-index: 2;
 }
@@ -1137,7 +1118,6 @@ section#contact     { --section-tint: var(--tint-contact); }
   border: 1px solid var(--ink);
   border-radius: 999px;
   font-size: 13px;
-  font-style: italic;
   background: var(--ink);
   color: var(--paper);
   text-decoration: none;
@@ -1211,18 +1191,17 @@ a:focus-visible, button:focus-visible {
 /* ============================================================
    LO-FI VINYL PLAYER
    ============================================================ */
+/* lives under the room illustration in About, so it never covers content */
 .vinyl-stack {
-  position: fixed;
-  bottom: 28px;
-  left: 28px;
-  z-index: 60;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
+  margin-top: 18px;
 }
 .vinyl-embed {
-  width: 340px;
+  width: 100%;
+  max-width: 340px;
   border-radius: 999px;
   overflow: hidden;
   box-shadow: 0 10px 24px -10px rgba(40,30,20,0.28);
@@ -1285,21 +1264,15 @@ a:focus-visible, button:focus-visible {
   padding: 8px 14px 8px 12px;
   border-radius: 0 100px 100px 0;
   margin-left: -12px;
-  font-style: italic;
 }
-.vinyl-info .now { color: var(--ink-faint); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+.vinyl-info .now { color: var(--ink-faint); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
 
 /* ============================================================
    RESPONSIVE
    ============================================================ */
 /* Tighten nav early so it doesn't collide with the lamp cord */
 @media (max-width: 1100px) {
-  .topnav .nav-links { gap: 24px; }
-  .topnav .nav-links a { font-size: 13px; }
-  .topnav .nav-links a:nth-child(n+5) { display: none; }
-}
-@media (max-width: 880px) {
-  .topnav .nav-links a:nth-child(n+4) { display: none; }
+  .topnav .nav-links { gap: 18px; }
 }
 
 @media (max-width: 960px) {
@@ -1330,19 +1303,14 @@ a:focus-visible, button:focus-visible {
   .project-card-year { margin-left: 0; }
   .container { padding-left: 24px; padding-right: 24px; }
   .topnav { padding: 16px 20px; }
-  .topnav .nav-links { gap: 14px; }
-  .topnav .nav-links a:nth-child(n+4) { display: none; }
   .lamp-toggle { right: 20px; }
-  .vinyl-info { display: none; }
 }
 
 @media (max-width: 640px) {
   .topnav .nav-links { display: none; }
-  .footer { flex-direction: column; text-align: center; padding: 28px 20px 110px; }
+  .footer { flex-direction: column; text-align: center; padding: 28px 20px; }
   .skills-grid { grid-template-columns: 1fr; }
   .likes-grid { grid-template-columns: 1fr; }
-  .vinyl-stack { right: 28px; }
-  .vinyl-embed { width: calc(100vw - 56px); max-width: 340px; }
 }
 
 /* ============================================================
@@ -1363,8 +1331,6 @@ a:focus-visible, button:focus-visible {
 }
 
 /* record player: quieter until you reach for it */
-.vinyl-stack { opacity: 0.75; transition: opacity 0.2s; }
-.vinyl-stack:hover, .vinyl-stack:focus-within { opacity: 1; }
 
 /* phone: section links become a swipeable row under the header */
 @media (max-width: 880px) {
@@ -1382,7 +1348,7 @@ a:focus-visible, button:focus-visible {
             mask-image: linear-gradient(90deg, #000 85%, transparent);
   }
   .topnav .nav-links::-webkit-scrollbar { display: none; }
-  .topnav .nav-links a { display: inline !important; font-size: 14px; padding: 4px 0; }
+  .topnav .nav-links a { display: inline; font-size: 14px; padding: 4px 0; }
   .topnav .nav-resume { margin-left: auto; }
   section { scroll-margin-top: 120px; }
 }
@@ -1425,7 +1391,7 @@ a:focus-visible, button:focus-visible {
 .likes-grid { max-width: 880px; gap: 16px; }
 .like-card { padding: 12px 12px 16px; gap: 6px; }
 .like-card .like-photo { height: auto; aspect-ratio: 1 / 1; margin-bottom: 4px; }
-.like-card .kind { font-size: 10px; }
+.like-card .kind { font-size: 12px; }
 .like-card .title { font-size: 17px; }
 .like-card .by { font-size: 13px; }
 @media (max-width: 640px) {
@@ -1507,7 +1473,7 @@ a:focus-visible, button:focus-visible {
   box-shadow: 0 20px 60px rgba(0,0,0,0.5);
   background: #fff;
 }
-.lightbox-caption { color: #f7ecdf; font-style: italic; font-size: 15px; max-width: 70ch; text-align: center; margin: 0; }
+.lightbox-caption { color: #f7ecdf; font-size: 15px; max-width: 70ch; text-align: center; margin: 0; }
 .lightbox-close {
   position: absolute; top: 16px; right: 20px;
   width: 44px; height: 44px; border-radius: 50%;
@@ -1519,11 +1485,7 @@ a:focus-visible, button:focus-visible {
   .card-shot.phone { height: 240px; }
 }
 
-/* phones: keep the vinyl out of the reading column; touch devices always see the enlarge hint */
-@media (max-width: 640px) {
-  .vinyl-stack { left: 8px; right: 8px; bottom: 12px; }
-  .vinyl .disk { width: 38px; height: 38px; }
-}
+/* touch devices always see the enlarge hint */
 @media (hover: none) {
   .card-shot-zoom { opacity: 1; }
 }
@@ -1583,8 +1545,6 @@ a:focus-visible, button:focus-visible {
   .project-card-visual:has(.visual-stack) { position: static; }
 }
 .footer { justify-content: center; }
-@media (min-width: 641px) { .footer { padding-left: 200px; padding-right: 200px; } }
-@media (max-width: 640px) { .footer { padding-bottom: 72px; } }
 
 /* never crop screenshots: show the whole image, cap width when stacked */
 .card-shot:not(.phone) { max-height: none; height: auto; object-fit: contain; }
@@ -1640,26 +1600,12 @@ a:focus-visible, button:focus-visible {
   display: inline-block;
   margin: 2px 0 12px;
   font-size: 14px;
-  font-style: italic;
   color: var(--fun-ink, var(--ink));
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-/* record player: just the disk until you reach for it */
-.vinyl-stack { opacity: 0.6; }
-.vinyl:not(.playing) .vinyl-info {
-  max-width: 0; padding-left: 0; padding-right: 0; border-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
-  transition: max-width 0.25s, opacity 0.2s, padding 0.25s;
-}
-.vinyl-stack:hover .vinyl-info, .vinyl-stack:focus-within .vinyl-info {
-  max-width: 160px; padding: 8px 14px 8px 12px; border-width: 1px; opacity: 1;
-}
 .vinyl:focus-visible { outline: 2px solid var(--terracotta-ink); outline-offset: 4px; border-radius: 999px; }
-@media (max-width: 640px) {
-  .vinyl-stack { left: 6px; bottom: 10px; right: auto; }
-  .vinyl .disk { width: 32px; height: 32px; }
-}
 
 /* fun projects: four even cards; the Rising Stars screenshot lives in its details */
 .extras-grid { grid-template-columns: repeat(2, 1fr); align-items: start; }
@@ -1710,7 +1656,6 @@ a:focus-visible, button:focus-visible {
 .mini-card-meta { display: flex; align-items: center; gap: 12px; }
 .mini-card h3 {
   font-family: var(--serif-display, "Fraunces", serif);
-  font-style: italic;
   font-weight: 500;
   font-size: 23px;
   line-height: 1.2;
@@ -1742,3 +1687,12 @@ a:focus-visible, button:focus-visible {
 }
 /* the header is two rows tall here, so start the hero below it */
 @media (max-width: 880px) { .welcome { padding-top: 136px; } }
+/* phones: the five main sections, contact included, fit without swiping */
+@media (max-width: 480px) {
+  .topnav .nav-links { gap: 8px; justify-content: space-between; -webkit-mask-image: none; mask-image: none; }
+  .topnav .nav-links a:nth-child(5), .topnav .nav-links a:nth-child(6) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .vinyl.playing .disk { animation: none; } }
+/* details show the whole screenshot, uncropped */
+.fun-shot.whole { aspect-ratio: auto; height: auto; }
+.fun-shot.phone { height: 300px; object-fit: contain; background: #fff; padding: 12px 0; }
