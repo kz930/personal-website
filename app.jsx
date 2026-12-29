@@ -623,7 +623,6 @@ const PUBLICATIONS = [
     ],
     href: "https://doi.org/10.1007/978-3-032-39953-3_13",
     linkLabel: "read on Springer ↗",
-    pdf: "https://sites.socsci.uci.edu/~jkrichma/Wong-DelayedGratification-SAB2026.pdf",
     image: "public/assets/shots/carl-delay.webp",
     imageAlt: "Plot of percent choosing the better option versus delay: experimental agent waits until about 60 seconds, control stays flat",
     imageFit: "contain"
@@ -644,7 +643,6 @@ function PublicationCard({ p, featured }) {
         <p className="card-tags">{p.tags.join("\u00a0· ")}</p>
         <div className="card-links">
           <a className="project-card-link" href={p.href} target="_blank" rel="noreferrer">{p.linkLabel}</a>
-          {p.pdf && <a className="project-card-link" href={p.pdf} target="_blank" rel="noreferrer">PDF ↗</a>}
         </div>
       </div>
       <div className="project-card-visual">
