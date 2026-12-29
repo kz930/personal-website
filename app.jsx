@@ -278,6 +278,24 @@ function About() {
 const PROJECTS = [
   {
     num: "01",
+    title: "Iron Women",
+    year: "Dec 2026 — Present",
+    category: "AI / FITNESS / IMESSAGE",
+    summary: "A fitness and food coach for women that lives in iMessage. Text how much time you have and where you are, and get a workout that fits your body, equipment, and cycle.",
+    tags: ["Node.js", "LLMs", "iMessage", "Webhooks"],
+    highlights: [
+      "Built a rules-first coach: tested rules decide workouts, logs, and reminders, while an open model interprets everyday wording.",
+      "Added food-photo logging and dinner ideas from what's in the fridge, with server-side checks on model output and built-in fallbacks.",
+      "Connected iMessage through Linq webhooks with signature checks and de-duplication, and hashed phone numbers for privacy."
+    ],
+    href: "https://iron-women-production.up.railway.app",
+    linkLabel: "try it live ↗",
+    visual: "phoenix",
+    image: "public/assets/shots/iron-women.webp",
+    imageAlt: "Iron Women home page: a phone showing an iMessage chat where the coach plans a 30-minute home workout that is easy on the knees"
+  },
+  {
+    num: "02",
     title: "Scalable Search Engine",
     year: "Jan 2026 — Mar 2026",
     category: "SYSTEMS / INFORMATION RETRIEVAL",
@@ -292,7 +310,7 @@ const PROJECTS = [
     visual: "search"
   },
   {
-    num: "02",
+    num: "03",
     title: "Fabflix",
     year: "Jan 2026 — Mar 2026",
     category: "FULL-STACK / CLOUD",
@@ -311,7 +329,7 @@ const PROJECTS = [
     imagePos: "left top"
   },
   {
-    num: "03",
+    num: "04",
     title: "LifeLink",
     year: "Apr 2026",
     category: "AI / HEALTHCARE / HARDWARE",
@@ -329,7 +347,7 @@ const PROJECTS = [
     imageFit: "phone"
   },
   {
-    num: "04",
+    num: "05",
     title: "Edugen",
     year: "2025",
     category: "AI / EDTECH",
