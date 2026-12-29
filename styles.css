@@ -1249,3 +1249,16 @@ a:focus-visible, button:focus-visible {
 
 /* an open player is solid, so its controls stay readable over the page */
 .vinyl-stack:has(.vinyl-embed) { opacity: 1; }
+
+/* medium windows: roomier side margins, the same for the intro and every section.
+   6.9% reaches the full-size layout's 1104px of content at 1280px */
+@media (min-width: 761px) and (max-width: 1280px) {
+  .container { max-width: none; padding-left: 6.9vw; padding-right: 6.9vw; }
+  .welcome { padding-left: 6.9vw; padding-right: 6.9vw; }
+  .topnav { padding-left: 40px; padding-right: 40px; }
+}
+.nowrap { white-space: nowrap; }
+/* keep the five profile buttons on one row */
+@media (min-width: 1101px) and (max-width: 1280px) { .intro-grid { grid-template-columns: minmax(572px, 1.25fr) minmax(0, 1fr); } }
+/* the menu takes two rows here, so the title starts lower */
+@media (min-width: 761px) and (max-width: 880px) { .welcome { padding-top: 136px; } }

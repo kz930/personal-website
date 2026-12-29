@@ -179,7 +179,7 @@ function Welcome() {
             to SWE internships and full-time roles.
           </p>
           <ProfileLinks />
-          <p className="intro-facts">B.S. Computer Science, B.A. Psychological Science. ICS Honors, GPA 3.95. Graduating June 2027.</p>
+          <p className="intro-facts">B.S. Computer Science, B.A. Psychological Science. ICS Honors, <span className="nowrap">GPA 3.95.</span> <span className="nowrap">Graduating June 2027.</span></p>
         </div>
       </div>
     </section>);
