@@ -158,7 +158,7 @@ function Welcome() {
   return (
     <section className="welcome" id="welcome">
       <div className="intro-grid">
-        <h1 className={revealed ? "in" : ""}>
+        <h1 className={revealed ? "in" : ""} aria-label="Welcome to Kary's World!">
           <span className="word">Welcome</span>
           <span className="word">to</span><br />
           <span className="word">Kary's</span>
