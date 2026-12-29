@@ -613,15 +613,17 @@ const PUBLICATIONS = [
   {
     num: "02",
     title: "Delayed Gratification in a Robotic Model of Cuttlefish Behavior",
-    venue: "Lecture Notes in Artificial Intelligence · Springer Nature",
+    venue: "From Animals to Animats 18 (SAB 2026) · Springer",
     year: "2026",
-    authors: "Wong, Q. Y., Zheng, K. et al.",
+    authors: "Wong, Q. Y., Zheng, K., Chao, S., Chhabra, V., Hai, N., Yuan, A., Zhu, Y., Krichmar, J. L., Espino, H.",
     summary: "Cuttlefish will skip food now to get better food later. We modeled that choice in simulation and on a robot.",
     tags: ["Python", "Reinforcement Learning", "Robotics", "Cognitive Modeling"],
     highlights: [
       "Modeled the waiting behavior by tuning rewards and punishments across conditions."
     ],
-    href: null,
+    href: "https://doi.org/10.1007/978-3-032-39953-3_13",
+    linkLabel: "read on Springer ↗",
+    pdf: "https://sites.socsci.uci.edu/~jkrichma/Wong-DelayedGratification-SAB2026.pdf",
     image: "public/assets/shots/carl-delay.webp",
     imageAlt: "Plot of percent choosing the better option versus delay: experimental agent waits until about 60 seconds, control stays flat",
     imageFit: "contain"
@@ -634,16 +636,16 @@ function PublicationCard({ p, featured }) {
       <div className="project-card-text">
         <p className="project-card-year">{p.year}</p>
         <h3>{p.title}</h3>
-        <div className="pub-authors">{p.authors}</div>
+        {/* keep each surname on the same line as its initials */}
+        <div className="pub-authors">{p.authors.replace(/ (?=[A-Z]\.)/g, "\u00a0")}</div>
         <div className="pub-venue">{p.venue}</div>
         <p className="project-card-summary">{p.summary}</p>
         <Bullets items={p.highlights} />
         <p className="card-tags">{p.tags.join("\u00a0· ")}</p>
-        {p.href &&
-          <a className="project-card-link" href={p.href} target="_blank" rel="noreferrer">
-            {p.linkLabel || "read paper ↗"}
-          </a>
-        }
+        <div className="card-links">
+          <a className="project-card-link" href={p.href} target="_blank" rel="noreferrer">{p.linkLabel}</a>
+          {p.pdf && <a className="project-card-link" href={p.pdf} target="_blank" rel="noreferrer">PDF ↗</a>}
+        </div>
       </div>
       <div className="project-card-visual">
         <CardVisual item={p} />
