@@ -795,8 +795,7 @@ const EXPERIENCE = [
     tags: ["Python", "Scala", "TypeScript", "Angular", "GitHub Actions", "CI/CD"],
     highlights: [
       "Wrote Python code generation for 148 workflow operators, so exported workflows run without the Scala/JVM engine.",
-      "Built integration tests in GitHub CI that check the generated Python against Texera's own output, and cut their run time from 32.8s to 8.0s on the first 53 operators.",
-      "Made those tests about 4 times faster with worker pools, batching, and parallel runs.",
+      "Built integration tests in GitHub CI that check the generated Python against Texera's own output. Worker pools, batching, and parallel runs cut the test time from 32.8s to 8.0s on the first 53 operators.",
       "Built the results viewer: hover to preview, pin windows to compare, and switch output ports by tab. Angular in front, Scala pagination behind.",
       "Wrote the user guides and recorded the tutorial videos for both."
     ],
