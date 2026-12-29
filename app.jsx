@@ -794,8 +794,9 @@ const EXPERIENCE = [
     summary: "Texera is an open-source tool for building data science workflows. I work on exporting workflows as Python code and on viewing results from several operators at once.",
     tags: ["Python", "Scala", "TypeScript", "Angular", "GitHub Actions", "CI/CD"],
     highlights: [
-      "Wrote Python code generation for 148 workflow operators, so exported workflows run without the Scala/JVM engine.",
-      "Built integration tests in GitHub CI that check the generated Python against Texera's own output. Worker pools, batching, and parallel runs cut the test time from 32.8s to 8.0s on the first 53 operators.",
+      "Wrote Python export code for Texera's workflow operators, so exported workflows run without the Scala/JVM engine.",
+      "Built tests that run each operator in Texera and in the exported Python, then compare the results. 149 operators match, and the tests found six bugs in Texera itself.",
+      "Cut the full test run from about 13 minutes to 1 by reusing Python processes instead of starting a new one for every check.",
       "Built the results viewer: hover to preview, pin windows to compare, and switch output ports by tab. Angular in front, Scala pagination behind.",
       "Wrote the user guides and recorded the tutorial videos for both."
     ],
