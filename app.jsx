@@ -208,8 +208,8 @@ function TopNav() {
       <nav className="nav-links">
         <a href="#experience">experience</a>
         <a href="#projects">projects</a>
-        <a href="#extras">fun</a>
         <a href="#publications" aria-label="publications"><span className="nav-long">publications</span><span className="nav-short">papers</span></a>
+        <a href="#extras">fun</a>
         <a href="#skills">skills</a>
         <a href="#contact">contact</a>
       </nav>
@@ -834,8 +834,8 @@ function App() {
           <Welcome />
           <Experience />
           <Projects />
-          <Extras />
           <Publications />
+          <Extras />
           <Skills />
           <Likes />
           <Contact />
