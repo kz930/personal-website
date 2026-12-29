@@ -279,7 +279,7 @@ const PROJECTS = [
   {
     num: "01",
     title: "Iron Women",
-    year: "Dec 2026 — Present",
+    year: "Dec 2026",
     category: "AI / FITNESS / IMESSAGE",
     summary: "A fitness and food coach for women that lives in iMessage. Text how much time you have and where you are, and get a workout that fits your body, equipment, and cycle.",
     tags: ["Node.js", "LLMs", "iMessage", "Webhooks"],
