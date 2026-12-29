@@ -1735,3 +1735,9 @@ a:focus-visible, button:focus-visible {
 .project-card.compact { grid-template-columns: minmax(0, 1fr) !important; }
 .project-card.compact .project-card-text, .project-card.compact .project-card-bullets li { max-width: none; }
 .fun-actions { gap: 4px 16px; }
+
+/* long cards show two points first on every screen size; the rest opens on click */
+.project-card-bullets:not(.open) li:nth-child(n+3) { display: none; }
+.bullets-more { display: inline-block; align-self: flex-start; margin: -4px 0 0; padding: 6px 0; background: none; border: 0; font: 400 17px/1.4 inherit; font-family: inherit; color: var(--terracotta-ink); text-align: left; text-decoration: none; cursor: pointer; }
+.bullets-more:hover { text-decoration: underline; text-underline-offset: 5px; }
+.bullets-more:focus-visible { outline: 2px solid var(--terracotta-ink); outline-offset: 3px; }
